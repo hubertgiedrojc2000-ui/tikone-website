@@ -215,13 +215,14 @@ footer { border-top: 1px solid var(--line); margin-top: 100px; padding: 50px 0 4
 .games-head { grid-column: 1 / -1; }
 .games-head h3 { font-size: 24px; letter-spacing: -.6px; }
 .games-head p { color: var(--text-2); }
-.game { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg-1); display: flex; flex-direction: column; }
-.game img, .game-ph { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+.game { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg-1); display: flex; flex-direction: row; }
+/* Plakate im Handy Format (9:16) links, Text rechts */
+.game img, .game-ph { width: 40%; max-width: 220px; aspect-ratio: 9 / 16; object-fit: cover; display: block; border-right: 1px solid var(--line); flex: none; }
 .game-ph { display: grid; place-items: center; background: linear-gradient(135deg, #111C28, #0A1119); color: var(--text-3); font-size: 24px; font-weight: 800; }
-.game-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 4px; }
+.game-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 4px; flex: 1; justify-content: flex-end; min-width: 0; }
 .game-body > b { font-size: 18px; }
 .game-body > span { color: var(--text-2); font-size: 14.5px; }
-.game-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.game-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
 .game-foot strong { font-size: 26px; font-weight: 900; letter-spacing: -.5px; }
 .game-foot strong small { font-size: 13px; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
 .soon { color: var(--text-3); font-size: 13.5px; font-weight: 700; }
