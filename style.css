@@ -246,3 +246,19 @@ footer { border-top: 1px solid var(--line); margin-top: 100px; padding: 50px 0 4
 .pnote a { color: var(--text-2); text-decoration: underline; }
 @media (max-width: 860px) { .games, .partners, .rates { grid-template-columns: 1fr; } }
 .btn-soon { opacity: .55; cursor: default; pointer-events: none; }
+
+/* Handy: nichts darf breiter als der Bildschirm werden */
+.ways > *, .agency > *, .games > *, .partners > *, .rates > *, .steps > *, .features > *, .hero-grid > * { min-width: 0; }
+.plan > div { min-width: 0; }
+@media (max-width: 860px) {
+  .steps, .features, .ways, .games, .partners, .rates, .agency, .hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .btn { white-space: normal; text-align: center; }
+  .plan { padding: 12px 14px; gap: 10px; }
+  .plan span { font-size: 18px; }
+  .plan .pp small { white-space: normal; text-align: right; max-width: 150px; }
+  .agency { padding: 22px; gap: 28px; }
+  .game img, .game-ph { width: 42%; }
+  .game-body { padding: 14px 14px 16px; }
+}
