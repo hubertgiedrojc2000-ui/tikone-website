@@ -262,3 +262,17 @@ footer { border-top: 1px solid var(--line); margin-top: 100px; padding: 50px 0 4
   .game img, .game-ph { width: 42%; }
   .game-body { padding: 14px 14px 16px; }
 }
+
+/* Vorteile der Viral Sky Agentur */
+.perks { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; margin-top: 18px; }
+.perk-col { border: 1px solid var(--line); border-radius: 22px; padding: 30px; background: var(--bg-1); }
+.perk-col h3 { font-size: 22px; letter-spacing: -.5px; }
+.perk-col > p { color: var(--text-3); font-size: 13.5px; margin-top: 2px; }
+.perk-col ul { list-style: none; margin-top: 14px; }
+.perk-col li { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.perk-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #F5192B14; border: 1px solid #F5192B33; }
+.perk-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.perk-col li b { display: block; font-size: 15px; }
+.perk-col li div > span { display: block; color: var(--text-2); font-size: 13.5px; margin-top: 2px; }
+.perk-col li em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); border: 1px solid #F5192B55; border-radius: 99px; padding: 2px 10px; }
+@media (max-width: 860px) { .perks { grid-template-columns: minmax(0,1fr); } .perk-col { padding: 22px; } }
