@@ -224,6 +224,7 @@ footer { border-top: 1px solid var(--line); margin-top: 100px; padding: 50px 0 4
 .game-body > span { color: var(--text-2); font-size: 14.5px; }
 .game-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
 .game-foot strong { font-size: 26px; font-weight: 900; letter-spacing: -.5px; }
+.game-foot strong s { font-size: 16px; font-weight: 600; color: var(--text-3); margin-right: 6px; }
 .game-foot strong small { font-size: 13px; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
 .soon { color: var(--text-3); font-size: 13.5px; font-weight: 700; }
 
