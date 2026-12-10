@@ -66,6 +66,7 @@ em { font-style: italic; }
 .hero-main .btn-xl { flex: 1 1 260px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .hero-cta.center { justify-content: center; }
+.app-version { margin: 10px 0 0; color: var(--text-3); font-size: 12.5px; }
 .trust { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 30px; color: var(--text-3); font-size: 13px; font-weight: 600; }
 .trust span { display: inline-flex; align-items: center; gap: 7px; }
 .trust svg { width: 16px; height: 16px; color: var(--accent); }
