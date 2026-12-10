@@ -17,7 +17,9 @@
 <!-- Link zur Viral Sky Agentur: hier an EINER Stelle ändern, alle Agentur Knöpfe nutzen ihn (data-agency) -->
 <script>window.DOWNLOAD_READY = false; // auf true setzen, sobald die App öffentlich ist
 </script>
-<script>window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';</script>
+<script>window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
+// „Pro kostenlos testen“: Polar Kauf Link (Pro monatlich, 3 Tage Test). Wird erst genutzt, wenn DOWNLOAD_READY true ist, sonst geht es zu den Preisen.
+window.PRO_TRIAL_URL = '';</script>
 
 <div class="bar">
   <span class="bar-dot"></span>Die Viral Sky Agentur ist offen. Für Creator der Agentur ist TikOne kostenlos.
@@ -37,7 +39,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="spacer"></div>
-    <a href="#preise" class="btn btn-sm btn-line hide-m">Pro holen</a>
+    <a href="#preise" class="btn btn-sm btn-line hide-m" data-pro-trial>Pro kostenlos testen</a>
     <a href="#agentur" class="btn btn-sm btn-primary" data-agency>Zur Agentur</a>
   </div>
 </header>
@@ -51,7 +53,10 @@
       <h1>Dein LIVE.<br>Deine Regeln.<br><em>Eine App.</em></h1>
       <p class="lead">TikOne verbindet sich mit deinem TikTok LIVE und reagiert auf Geschenke, Follows, Likes und Chat. Alerts, Overlays für OBS und TikTok LIVE Studio, Glücksrad, Bingo, Timer, Spotify Songwünsche und Text to Speech: alles in einer App für Windows.</p>
       <p class="lead-agency">Tritt der <b>Viral Sky Agentur</b> bei und erhalte alles kostenlos!</p>
-      <a href="#agentur" class="btn btn-primary btn-xl" data-agency>Mit der Agentur alles freischalten</a>
+      <div class="hero-main">
+        <a href="#agentur" class="btn btn-primary btn-xl" data-agency>Mit der Agentur alles freischalten</a>
+        <a href="#preise" class="btn btn-primary btn-xl" data-pro-trial>Pro kostenlos testen</a>
+      </div>
       <div class="hero-cta">
         <a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest" data-download class="btn btn-line" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Für Windows herunterladen</a>
@@ -314,7 +319,7 @@
       <div><a href="#" class="logo" style="margin-bottom:12px"><i>TO</i>TikOne</a><p>Dein LIVE. Deine Regeln.<br>Interaktive Tools für TikTok Streamer.</p></div>
       <div><h4>Produkt</h4><a href="#funktionen">Funktionen</a><a href="#preise">Preise</a><a href="#agentur">Agentur</a><a href="#partner">Partner werden</a></div>
       <div><h4>Hilfe</h4><a href="#faq">FAQ</a><a href="mailto:tikonesupport@gmail.com">tikonesupport@gmail.com</a></div>
-      <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+      <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#" data-cookie-settings>Cookie Einstellungen</a></div>
     </div>
     <div class="legal">
       <span>© <span id="year">2026</span> TikOne</span>
@@ -329,6 +334,11 @@
   // Alle Agentur Knöpfe öffnen die Einladung in TikTok
   document.querySelectorAll('[data-agency]').forEach((a) => {
     a.href = window.AGENCY_URL; a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Pro kostenlos testen: zum Kauf Link, sobald die App öffentlich ist, sonst zu den Preisen
+  if (window.DOWNLOAD_READY && window.PRO_TRIAL_URL) document.querySelectorAll('[data-pro-trial]').forEach((a) => {
+    a.href = window.PRO_TRIAL_URL; a.target = '_blank'; a.rel = 'noopener';
   });
 
   // Solange die App noch nicht öffentlich ist: Download Knöpfe zeigen „Bald verfügbar“
@@ -349,5 +359,6 @@ document.querySelectorAll('[data-partner]').forEach(function (f) {
   });
 });
 </script>
+<script src="cookies.js"></script>
 </body>
 </html>

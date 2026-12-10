@@ -62,7 +62,8 @@ em { font-style: italic; }
 .hero h1 em { color: var(--accent); padding-right: 6px; }
 .lead { font-size: 17.5px; color: var(--text-2); max-width: 540px; margin: 26px 0 30px; }
 .lead b { color: var(--text); }
-.hero-text > .btn-xl { min-width: 320px; }
+.hero-main { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-main .btn-xl { flex: 1 1 260px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .hero-cta.center { justify-content: center; }
 .trust { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 30px; color: var(--text-3); font-size: 13px; font-weight: 600; }
@@ -185,7 +186,7 @@ footer { border-top: 1px solid var(--line); margin-top: 100px; padding: 50px 0 4
 @media (max-width: 560px) {
   .hero { padding-top: 44px; }
   .hero h1 { letter-spacing: -2px; }
-  .hero-text > .btn-xl { min-width: 0; width: 100%; white-space: normal; }
+  .hero-main .btn-xl { min-width: 0; width: 100%; white-space: normal; }
   .hero-cta .btn { flex: 1; }
   .way, .agency { padding: 24px; }
   .cta .btn { width: 100%; white-space: normal; }
