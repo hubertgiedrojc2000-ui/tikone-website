@@ -13,7 +13,6 @@ let timer;
 let touching = false;
 let preview = null;
 
-// Erst die bewusste Auswahl lädt einen Clip. Beim automatischen Wechsel bleiben die Titelbilder stehen.
 function playMuted(video) {
   video.muted = true;
   video.play().catch(() => {
@@ -27,21 +26,17 @@ function release(video) {
   video.load();
 }
 
-function setPreview(game) {
-  if (preview) {
-    release(preview);
-    preview.remove();
-    preview = null;
-  }
-  if (!game || reduced.matches || paused) return;
+// Nur die sichtbare Karte in der Mitte lädt und spielt ihren Clip.
+function createPreview() {
   preview = document.createElement('video');
+  preview.muted = true;
   preview.playsInline = true;
-  preview.loop = true;
   preview.preload = 'none';
   preview.setAttribute('aria-hidden', 'true');
   preview.onplaying = e => e.target.classList.add('playing');
   preview.onerror = e => e.target.classList.remove('playing');
-  preview.src = game.dataset.clip;
+  preview.onended = schedule;
+  preview.src = games[index].dataset.clip;
   covers[index].append(preview);
 }
 
@@ -75,7 +70,12 @@ const covers = games.map((game, i) => {
   return button;
 });
 
-function select(i, manual = true) {
+function select(i) {
+  if (preview) {
+    release(preview);
+    preview.remove();
+    preview = null;
+  }
   index = (i + games.length) % games.length;
   covers.forEach((card, j) => {
     const offset = (j - index + games.length) % games.length;
@@ -86,7 +86,6 @@ function select(i, manual = true) {
   });
   $('.current span').textContent = games[index].querySelector('b').textContent;
   $('.current i').style.setProperty('--position', index);
-  setPreview(manual ? games[index] : null);
   schedule();
 }
 
@@ -94,12 +93,19 @@ function schedule() {
   clearTimeout(timer);
   const focused = gallery.querySelector(':focus-visible:not(.pause)');
   const stopped = paused || !visible || document.hidden || dialog.open || touching;
-  if (preview) {
-    if (stopped) preview.pause();
-    else if (preview.paused) playMuted(preview);
-  }
   gallery.classList.toggle('still', stopped || !!focused);
-  if (!stopped && !focused) timer = setTimeout(() => select(index + 1, false), preview ? 9500 : 6500);
+  if (stopped) {
+    preview?.pause();
+    return;
+  }
+  if (!preview) createPreview();
+  if (preview.ended && !focused) {
+    select(index + 1);
+    return;
+  }
+  if (preview.paused) playMuted(preview);
+  // Auch bei blockiertem Autostart oder einem Ladefehler läuft die Galerie weiter.
+  if (!focused) timer = setTimeout(() => select(index + 1), 12000);
 }
 
 function setPaused(value) {
@@ -167,7 +173,7 @@ stage.addEventListener('pointercancel', () => { touching = false; schedule(); })
 stage.addEventListener('click', e => {
   if (swiped && e.detail) e.stopPropagation();
 }, true);
-select(0, false);
+select(0);
 setPaused(paused);
 
 const toggle = $('.toggle');
