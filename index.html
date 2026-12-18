@@ -1,380 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TikOne – Alerts, Overlays und Spiele für deinen TikTok LIVE</title>
-  <meta name="description" content="TikOne macht aus jedem Geschenk, Like und Follow etwas, das in deinem TikTok LIVE passiert: Alerts, OBS Overlays, Glücksrad, Bingo, Timer, Spotify Songwünsche und mehr. Mit der Viral Sky Agentur ist alles freigeschaltet." />
-  <meta property="og:title" content="TikOne – Dein LIVE. Deine Regeln." />
-  <meta property="og:description" content="Alerts, Overlays, Spiele und Songwünsche für TikTok LIVE. Mit der Viral Sky Agentur alles freischalten." />
-  <meta property="og:url" content="https://tikone.io" />
-  <meta name="theme-color" content="#060A10" />
-  <link rel="icon" type="image/png" href="img/logo-mark.png" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikOne für TikTok LIVE | Spiele, Alerts und Overlays</title>
+  <meta name="description" content="Dein Chat spielt mit. Verbinde TikOne mit TikTok LIVE und lass Geschenke, Likes und Follows deine Spiele und Overlays steuern. Für Windows 10 und 11.">
+  <meta property="og:title" content="TikOne | Dein Chat spielt mit.">
+  <meta property="og:description" content="Spiele, Alerts und Overlays für deinen TikTok LIVE.">
+  <meta property="og:url" content="https://tikone.io/">
+  <meta property="og:image" content="https://tikone.io/img/logo.png">
+  <meta name="theme-color" content="#04131e">
+  <link rel="icon" href="img/logo-mark.png">
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=18">
+  <script>
+    window.DOWNLOAD_READY = true;
+    window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
+    window.PRO_TRIAL_URL = ''; // Während der Beta führt der Test zum Download.
+  </script>
+  <script src="seite.js?v=18" defer></script>
+  <script src="cookies.js?v=18" defer></script>
 </head>
 <body>
-
-<!-- Link zur Viral Sky Agentur: hier an EINER Stelle ändern, alle Agentur Knöpfe nutzen ihn (data-agency) -->
-<script>window.DOWNLOAD_READY = true; // auf true setzen, sobald die App öffentlich ist
-</script>
-<script>window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
-// „Pro kostenlos testen“: Polar Kauf Link (Pro monatlich, 3 Tage Test). Wird erst genutzt, wenn DOWNLOAD_READY true ist, sonst geht es zu den Preisen.
-window.PRO_TRIAL_URL = ''; // Beta: alles frei, Kauf Link erst mit Lizenz Sperre eintragen: https://buy.polar.sh/polar_cl_Nf6nyNCn9eiiBqVPT6WAL0Gb9y9IqrZOLuECi0L6l7k</script>
-
-<div class="bar">
-  <span class="bar-dot"></span>Die Viral Sky Agentur ist offen. Für Creator der Agentur ist TikOne kostenlos.
-  <a href="#agentur">Mehr erfahren</a>
-</div>
-
-<!-- ================= NAV ================= -->
 <header class="nav">
   <div class="wrap">
-    <a href="#" class="logo"><i>TO</i>TikOne</a>
-    <nav class="nav-links">
-      <a href="#so-gehts">So geht's</a>
-      <a href="#funktionen">Funktionen</a>
-      <a href="#agentur">Agentur</a>
-      <a href="#preise">Preise</a>
-      <a href="#partner">Partner</a>
-      <a href="#faq">FAQ</a>
+    <a class="logo" href="./"><img src="img/logo-mark.png" alt="">TikOne</a>
+    <button class="toggle" aria-controls="menue" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+    <nav id="menue" aria-label="Hauptmenü">
+      <a href="#spiele">Spiele</a><a href="#funktionen">Funktionen</a><a href="#preise">Preise</a><a href="#faq">Fragen</a>
     </nav>
-    <div class="spacer"></div>
-    <a href="#preise" class="btn btn-sm btn-line hide-m" data-pro-trial>Pro kostenlos testen</a>
-    <a href="#agentur" class="btn btn-sm btn-primary" data-agency>Zur Agentur</a>
+    <a href="#agentur" class="btn small">Viral Sky Agentur <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
   </div>
 </header>
-
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"><div class="floor"></div></div>
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <div class="pill">Für TikTok LIVE Streamer</div>
-      <h1>Dein LIVE.<br>Deine Regeln.<br><em>Eine App.</em></h1>
-      <p class="lead">TikOne verbindet sich mit deinem TikTok LIVE und reagiert auf Geschenke, Follows, Likes und Chat. Alerts, Overlays für OBS und TikTok LIVE Studio, Glücksrad, Bingo, Timer, Spotify Songwünsche und Text to Speech: alles in einer App für Windows.</p>
-      <p class="lead-agency">Tritt der <b>Viral Sky Agentur</b> bei und erhalte alles kostenlos!</p>
-      <div class="hero-main">
-        <a href="#agentur" class="btn btn-primary btn-xl" data-agency>Mit der Agentur alles freischalten</a>
-        <a href="#preise" class="btn btn-primary btn-xl" data-pro-trial>Pro kostenlos testen</a>
+<main>
+  <section class="intro wrap">
+    <div class="copy">
+      <p class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 7a6.5 6.5 0 0 0 0 10m8 0a6.5 6.5 0 0 0 0-10M5 4a11 11 0 0 0 0 16m14 0a11 11 0 0 0 0-16"/></svg>Für TikTok LIVE</p>
+      <h1>Dein Chat<br><em>spielt mit.</em></h1>
+      <p class="lead">Mit TikOne lösen Geschenke, Likes und Follows direkt im Stream Aktionen aus. Du bestimmst, wie deine Spiele und Overlays reagieren.</p>
+      <a class="btn primary" data-download href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe"><svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Für Windows herunterladen</a>
+      <p class="version" id="app-version">Version 0.1.18 Beta für Windows 10 und 11</p>
+    </div>
+    <div class="gallery" role="region" aria-label="Spielevorschau" aria-roledescription="Karussell">
+      <div class="stage">
+        <div class="covers"></div>
+        <img class="sticker heart" src="img/studio-likes.webp" alt="">
+        <img class="sticker rose" src="img/gifts/rose.png" alt="">
       </div>
-      <div class="hero-cta">
-        <a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line">
-          <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Für Windows herunterladen</a>
-        <a href="#funktionen" class="btn btn-line">Funktionen ansehen</a>
-      </div>
-      <p class="app-version" id="app-version">Version 0.1.18 Beta für Windows 10 und 11</p>
-      <div class="trust">
-        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows App</span>
-        <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Kein TikTok Passwort nötig</span>
-        <span><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>OBS und LIVE Studio</span>
+      <div class="controls">
+        <button class="prev round" aria-label="Vorheriges Spiel"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="current"><span></span><i></i></button>
+        <button class="next round" aria-label="Nächstes Spiel"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="pause round" aria-label="Animation anhalten"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
       </div>
     </div>
-
-  </div>
-  <figure class="wrap shot">
-    <img src="img/app-dashboard.png" width="1440" height="900" alt="Das TikOne Dashboard mit Live Feed, Coins, Likes, Followern und Zielen">
-    <figcaption>So sieht TikOne aus: echtes Dashboard mit Beispiel Daten.</figcaption>
-  </figure>
-</section>
-
-<div class="works">
-  <span>Funktioniert mit</span>
-  <b>TikTok LIVE Studio</b><b>OBS Studio</b><b>Streamlabs</b><b>Meld</b>
-</div>
-
-<!-- ================= SO GEHT'S ================= -->
-<section class="s" id="so-gehts">
-  <div class="wrap">
-    <div class="s-head">
-      <div class="k">So geht's</div>
-      <h2>In drei Schritten LIVE</h2>
+  </section>
+  <section id="funktionen" class="wrap block split">
+    <div>
+      <h2>So funktioniert TikOne</h2>
+      <p>Trage deinen TikTok Namen ein. Sobald du LIVE gehst, verbindet sich TikOne automatisch.</p>
+      <details name="tools" open><summary>Geschenke mit Aktionen verbinden</summary>
+        <p>Eine Rose startet einen Sound, verlängert den Timer oder dreht das Glücksrad. Du entscheidest, was passiert.</p>
+      </details>
+      <details name="tools"><summary>Alerts und Overlays gestalten</summary>
+        <p>Wähle Farben, Schriften und Bilder für Alerts, Ziele und Ranglisten. Füge den Link als Browserquelle in OBS oder TikTok LIVE Studio ein.</p>
+      </details>
+      <details name="tools"><summary>Den Chat einbinden</summary>
+        <p>Lass Nachrichten vorlesen, spiele Bingo oder nimm mit <b>!play</b> Musikwünsche für Spotify an.</p>
+      </details>
     </div>
-    <div class="steps">
-      <div class="step">
-        <span class="num">1</span>
-        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
-        <h3>TikOne holen</h3>
-        <p>Für Windows herunterladen. Mit der Agentur ist sofort alles freigeschaltet. Sonst testest du Pro 3 Tage kostenlos.</p>
-      </div>
-      <div class="step">
-        <span class="num">2</span>
-        <div class="step-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div>
-        <h3>Namen eintragen</h3>
-        <p>Deinen TikTok Namen eingeben, zum Beispiel <code>@deinname</code>. TikOne wartet und verbindet sich von selbst, sobald du LIVE gehst.</p>
-      </div>
-      <div class="step">
-        <span class="num">3</span>
-        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>LIVE gehen</h3>
-        <p>Overlay Link in TikTok LIVE Studio oder OBS einfügen. Ab jetzt wird jedes Geschenk, jeder Like und jeder Follow zur Show.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FUNKTIONEN ================= -->
-<section class="s" id="funktionen">
-  <div class="wrap">
-    <div class="s-head">
-      <div class="k">Funktionen</div>
-      <h2>Alles, was dein LIVE braucht</h2>
-      <p>Ein Programm statt fünf. Alles auf Deutsch.</p>
-    </div>
-    <div class="features">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>Alerts mit eigenem Design</h3><p>Für Follows, Abos, Shares, Likes und Geschenke, mit eigenen Texten, Farben, Bildern und Sounds.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
-        <h3>Über 20 Overlays</h3><p>Chat, Ziele, Zähler, Ranglisten, Top Gifter, Effekte und mehr. Transparent, Link kopieren, fertig.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
-        <h3>Glücksrad und Bingo</h3><p>Geschenke drehen das Rad oder füllen Bingo Felder. Du legst die Chancen und Belohnungen fest.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
-        <h3>Mehrere Timer</h3><p>Subathon Timer, die Geschenke verlängern. Mit Multiplikator x2 oder x3 und beliebig vielen Timern.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V5l10-2v12"/></svg></div>
-        <h3>Spotify Songwünsche</h3><p>Zuschauer wünschen sich Songs mit <code>!play</code>. Mit Warteschlange, Limits und eigenem Overlay.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></div>
-        <h3>Geschenk Regen</h3><p>Bei Combos wie 10× Rose regnet es Rosen über deinen Stream. Automatisch, ohne Einrichten.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 010 8"/></svg></div>
-        <h3>Sounds, Videos und Vorlesen</h3><p>Eigene Sounds und Geschenk Videos abspielen. Text to Speech mit natürlichen Stimmen.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg></div>
-        <h3>Aktionen und Starter Pakete</h3><p>Wenn Geschenk, dann Aktion. Fertige Pakete für Anfänger, mit einem Klick eingerichtet.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 01-8 0z"/><path d="M8 6H4a3 3 0 003 4M16 6h4a3 3 0 01-3 4M12 14v4M8 21h8"/></svg></div>
-        <h3>Ranglisten und Punkte</h3><p>Zuschauer sammeln Punkte. Ranglisten pro Stream, Woche oder Monat, mit <code>!score</code> im Chat.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PREISE: ZWEI WEGE ================= -->
-<section class="s" id="preise">
-  <div class="wrap">
-    <div class="s-head">
-      <div class="k">Zwei Wege</div>
-      <h2>Selbst bezahlen oder mit der Agentur alles gratis</h2>
-    </div>
-    <div class="ways">
-      <div class="way">
-        <div class="way-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
-        <h3>Pro wählen</h3>
-        <p class="way-sub">Ein Abo mit allen Funktionen. 3 Tage kostenlos testen, der erste Monat kostet nur die Hälfte.</p>
-        <div class="plans">
-          <div class="plan"><div><b>Monatlich</b><small>Alle Funktionen, monatlich kündbar</small></div><span class="pp"><s>9,99 €</s>4,99 €<small>erster Monat, dann 9,99 €</small></span></div>
-          <div class="plan plan-hot"><em class="plan-badge">Beliebt</em><div><b>Vierteljährlich</b><small>Alle Funktionen, 20 % günstiger</small></div><span class="pp">23,99 €<small>alle 3 Monate, nur 8,00 € im Monat</small></span></div>
-        </div>
-        <ul class="checks">
-          <li><b>3 Tage kostenlos testen</b>, monatlich und vierteljährlich</li>
-          <li>Kündigst du in den 3 Tagen, zahlst du nichts</li>
-          <li>Alle Updates inklusive</li>
-          <li>Glücksrad, Bingo, Live Spiele, TTS, Spotify und alle Overlays</li>
-          <li>Alle Preise inkl. MwSt.</li>
-        </ul>
-        <a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-block">3 Tage kostenlos testen</a>
-      </div>
-
-      <div class="way way-hot">
-        <span class="badge">Bester Wert</span>
-        <div class="way-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
+    <a class="screen" href="img/app-dashboard.png" aria-label="Dashboard vergrößern"><img src="img/app-dashboard.png" width="1440" height="900" alt="TikOne mit Live Feed, Statistiken und Zielen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a>
+  </section>
+  <section id="preise" class="wrap block">
+    <h2>Was kostet TikOne?</h2>
+    <div class="plans">
+      <article>
+        <h3>TikOne Pro</h3>
+        <p>Alle Funktionen und Updates für deinen Stream. Die sechs Spiele kaufst du separat.</p>
+        <div class="price"><strong>4,99 €</strong> im ersten Monat</div>
+        <p>Danach 9,99 € pro Monat. Alternativ zahlst du 23,99 € für drei Monate. Alle Preise inkl. MwSt.</p>
+        <a class="btn primary" href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-pro-trial data-download>3 Tage kostenlos testen</a>
+      </article>
+      <article id="agentur">
         <h3>Viral Sky Agentur</h3>
-        <p class="way-sub">Streame mit unserer Agentur und nutze alles kostenlos.</p>
-        <div class="free-box">
-          <s>9,99 € / Monat</s>
-          <b>0 €</b>
-          <span>Pro und alle Spiele gratis, solange du in der Agentur bist</span>
-        </div>
-        <ul class="checks">
-          <li><b>Alle Funktionen</b> von TikOne Pro, kostenlos</li>
-          <li><b>Alle Spiele</b> kostenlos, statt 39,95 €</li>
-          <li>Neue Funktionen und Spiele zuerst testen</li>
-          <li>Persönliche Hilfe beim Wachsen auf TikTok LIVE</li>
-        </ul>
-        <a href="#agentur" class="btn btn-primary btn-block" data-agency>Mit der Agentur alles freischalten</a>
-        <p class="vs-note">Du bist bereits bei Viral Sky? Dann melde dich bei deinem LIVE Manager.</p>
-      </div>
+        <p>Dein persönlicher LIVE Manager hilft dir bei der Einrichtung und gibt dir Tipps für deinen Stream.</p>
+        <div class="price"><strong>0 €</strong> für Pro und alle Spiele</div>
+        <p>Das gilt, solange du bei Viral Sky bist. Du bist schon dabei? Melde dich bei deinem LIVE Manager.</p>
+        <a href="#agentur" class="btn" data-agency>Einladung auf TikTok öffnen <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      </article>
     </div>
-
-    <div class="games">
-      <div class="games-head"><h3>Spiele für deinen LIVE</h3><p>Einmal kaufen und für immer behalten. Spiele laufen auch ohne Pro Abo. Für Creator der Viral Sky Agentur kostenlos.</p></div>
-      <div class="game">
-        <img src="img/schneesturm.webp" alt="Schneesturm Spiel">
-        <div class="game-body"><b>Schneesturm</b><span>Zuschauer schicken mit Geschenken Schnee aufs Feld, du schiebst ihn weg.</span>
-          <div class="game-foot"><strong><s>15 €</s> 4,99 €<small> Startangebot</small></strong><a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-sm">In TikOne kaufen</a></div></div>
+    <details id="spiele">
+      <summary>Spiele und Einzelpreise</summary>
+      <p>Jedes Spiel kaufst du einmal in TikOne. Du kannst es auch ohne Pro spielen.</p>
+      <div class="catalog">
+        <button data-description="Schaufle den Weg frei, während dein Chat mit jedem Geschenk neuen Schnee aufs Feld wirft."><img src="img/schneesturm.webp" alt=""><b>Schneesturm</b><span><s>15 €</s> 4,99 €</span></button>
+        <button data-description="Schmilz eine Million Einheiten Eis. Deine Zuschauer können dir helfen oder den Gletscher wieder wachsen lassen."><img src="img/gletscherschmelzen.jpg" alt=""><b>Gletscherschmelzen</b><span>14,99 €</span></button>
+        <button data-description="Ein Monster folgt dir durch dunkle Gänge. Bleib leise und hoffe, dass dein Chat keinen Lärm macht."><img src="img/psst.webp" alt=""><b>Psst</b><span><s>19,99 €</s> 4,99 €</span></button>
+        <button data-description="Bring die Bombe rechtzeitig ins Ziel. Dein Chat schenkt dir Zeit oder wirft dich um mehrere Level zurück."><img src="img/parkourbombe.webp" alt=""><b>Parkour Bombe</b><span><s>19,99 €</s> 4,99 €</span></button>
+        <button data-description="Pflanze Baumwolle auf 1000 Feldern. Dein Chat schickt dir einen Traktor oder einen ganzen Schwarm Bienen."><img src="img/feldfieber.webp" alt=""><b>Feldfieber</b><span><s>19,99 €</s> 4,99 €</span></button>
+        <button data-description="Fälle Bäume und pass auf die Bären auf. Mit Geschenken greift dein Chat ins Spiel ein."><img src="img/baerenalarm.webp" alt=""><b>Bärenalarm</b><span>19,99 €</span></button>
       </div>
-      <div class="game">
-        <img src="img/parkourbombe.webp" alt="Parkour Bombe Spiel">
-        <div class="game-body"><b>Parkour Bombe</b><span>Bring die Bombe durch den Parkour ins Ziel, bevor der Timer abläuft. Zuschauer schenken dir Zeit, ziehen dir Level ab oder verpassen dir einen Slap.</span>
-          <div class="game-foot"><strong><s>19,99 €</s> 4,99 €<small> Startangebot</small></strong><a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-sm">In TikOne kaufen</a></div></div>
-      </div>
-      <div class="game">
-        <img src="img/baerenalarm.webp" alt="Bärenalarm Spiel">
-        <div class="game-body"><b>Bärenalarm</b><span>Das Holzfäller Spiel für deinen LIVE.</span>
-          <div class="game-foot"><strong>19,99 €<small> einmalig</small></strong><a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-sm">In TikOne kaufen</a></div></div>
-      </div>
-      <div class="game">
-        <img src="img/psst.webp" alt="Psst Horror Parkour Spiel">
-        <div class="game-body"><b>Psst</b><span>Horror Parkour: Ein Monster jagt dich durch dunkle Gänge und hört jedes Geräusch. Zuschauer machen mit Geschenken Lärm, schicken dich Level zurück oder verpassen dir einen Slap.</span>
-          <div class="game-foot"><strong><s>19,99 €</s> 4,99 €<small> Startangebot</small></strong><a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-sm">In TikOne kaufen</a></div></div>
-      </div>
-      <div class="game">
-        <img src="img/feldfieber.webp" alt="Feldfieber Farm Spiel">
-        <div class="game-body"><b>Feldfieber</b><span>Farm Spiel: Bepflanze 1000 Felder, von oben oder in der Ich Ansicht. Zuschauer schicken Saat und Traktoren oder Bienen, Krähen und Hagel und machen das Feld größer oder kleiner.</span>
-          <div class="game-foot"><strong><s>19,99 €</s> 4,99 €<small> Startangebot</small></strong><a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-sm">In TikOne kaufen</a></div></div>
-      </div>
-      <div class="game">
-        <img src="img/gletscherschmelzen.jpg" alt="Flammenwerfer vor einem Gletscher im arktischen Sonnenuntergang">
-        <div class="game-body"><b style="overflow-wrap:anywhere">Gletscherschmelzen</b><span>Schmilz mit deinem Flammenwerfer eine Million Einheiten Eis. Ein neuer Follow bringt standardmäßig 500 dazu. Mit Geschenken lassen Zuschauer den Gletscher wachsen oder helfen dir beim Schmelzen.</span>
-          <div class="game-foot"><a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-sm">TikOne herunterladen</a></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= AGENTUR ================= -->
-<section class="s" id="agentur">
-  <div class="wrap">
-    <div class="agency">
-      <div class="agency-text">
-        <div class="k">Viral Sky Agentur</div>
-        <h2>Gemeinsam wachsen.<br><em>Alles freigeschaltet.</em></h2>
-        <p>Als Creator in der Viral Sky Agentur bekommst du TikOne komplett kostenlos und dazu Unterstützung für deinen LIVE. So funktioniert es:</p>
-        <ol class="agency-steps">
-          <li><b>Einladung öffnen</b><span>Tippe auf den Knopf. Der Link öffnet unsere Einladung direkt in TikTok.</span></li>
-          <li><b>Beitreten</b><span>Bestätige die Einladung in der TikTok App. Das dauert nur ein paar Sekunden.</span></li>
-          <li><b>TikOne nutzen</b><span>Sobald du dabei bist, schalten wir alles für dich frei.</span></li>
-        </ol>
-      </div>
-      <div class="agency-card">
-        <img src="img/logo-mark.png" alt="" class="agency-logo">
-        <h3>Der Viral Sky Agentur beitreten</h3>
-        <p>Öffne die Einladung auf deinem Handy. Am PC öffnet sich TikTok im Browser.</p>
-        <a href="#agentur" class="btn btn-primary btn-block btn-xl" data-agency>Mit der Agentur alles freischalten</a>
-        <small>Beitreten kostet dich nichts.</small>
-        <p class="vs-note">Du bist bereits bei Viral Sky? Dann melde dich bei deinem LIVE Manager.</p>
-      </div>
-    </div>
-    <div class="perks">
-      <div class="perk-col"><h3>Ab dem ersten Tag</h3><p>Gilt sofort, sobald du dabei bist.</p><ul><li><span class="perk-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><b>Dein persönlicher LIVE Manager</b><span>Betreut dich, hilft bei Problemen, gibt dir Tipps für bessere Streams und begleitet deine Entwicklung.</span></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><b>TikOne Pro und alle Spiele</b><span>Overlays, Alerts, Ziele, Aktionen und alle Spiele, ohne Abo und ohne Kosten.</span></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg></span><div><b>Sperren vermeiden</b><span>Wir erklären dir die TikTok Regeln und helfen beim Einspruch, falls es doch zu Einschränkungen kommt.</span></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M14 7a4 4 0 105 5l-8 8-3-3 8-8z"/></svg></span><div><b>Technik und Einrichtung</b><span>Hilfe bei TikTok LIVE Studio, OBS, Overlays und allen Programmen, die du zum Streamen nutzt.</span></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Analyse und Beratung</b><span>Persönliche Auswertung deiner LIVEs und Videos mit konkreten Tipps für mehr Reichweite.</span></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg></span><div><b>Guides und Akademie</b><span>Anleitungen zu Licht, Ton, Setup, Interaktion und Reichweite, dazu kurze Lernmodule mit Quiz.</span></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z"/></svg></span><div><b>Kampagnen und Events</b><span>Interne Aktionen und eigene Agentur Events mit Preisen, nur für unsere Creator.</span></div></li></ul></div>
-      <div class="perk-col"><h3>Extras</h3><p>Kommen dazu, sobald die Bedingung erfüllt ist.</p><ul><li><span class="perk-ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></svg></span><div><b>Überraschungsbox</b><span>Erreichst du dein persönliches Ziel, wartet eine Überraschung auf dich.</span><em>wenn du dein Ziel erreichst</em></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><div><b>LIVE Push</b><span>Eine Stunde mehr Reichweite: Dein LIVE wird öfter auf der Für dich Seite gezeigt.</span><em>ab 200.000 Diamanten im Vormonat</em></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span><div><b>Teaser Video</b><span>Ein kurzes Video, mit dem du deinen LIVE ankündigst.</span><em>ab einem Monat dabei</em></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><div><b>Eigene LIVE Videos</b><span>Zum Beispiel ein Video für deine Top Supporter, ein Eintrittsvideo oder eine kurze Stream Animation.</span><em>ab einem Monat dabei</em></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><path d="M4 21V12h16v9M4 16h16M12 12V8M12 5v.01"/></svg></span><div><b>Geburtstag</b><span>Ausgewählte Creator überraschen wir an ihrem Geburtstag mit einer kleinen Aufmerksamkeit.</span><em>ab einem Monat dabei</em></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><b>Level 50 Schild</b><span>Ein gerahmtes Schild mit Namen für deinen treuesten Supporter, gratis von uns.</span><em>ab einem Monat dabei</em></div></li><li><span class="perk-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><b>Vorstellung auf viralsky.de</b><span>Mit Bild und Link zu deinem TikTok Profil, für zusätzliche Sichtbarkeit.</span><em>ab einem Monat dabei</em></div></li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PARTNER ================= -->
-<section class="s" id="partner">
-  <div class="wrap">
-    <div class="s-head"><div class="k">Partner werden</div><h2>Für Agenturen: <em>dein eigener Rabattcode</em></h2><p>Deine Creator zahlen mit deinem Code weniger für TikOne.</p></div>
-    <div class="partners" style="grid-template-columns:minmax(0,560px)">
-      <!-- Creator Partner Programm archiviert (2026-12-10). Zum Wiederherstellen hidden und style oben entfernen. -->
-      <div class="partner" hidden>
-        <h3>Creator Partner</h3>
-        <p>Du bekommst einen eigenen Rabattcode. Für jedes Abo damit verdienst du jeden Monat mit, solange dein Kunde dabei bleibt. Ausgezahlt wird ab 25 € Guthaben. Für Spiele gibt es keine Provision.</p>
-        <div class="rates">
-          <div class="rate rate-hot"><b>Monatlich</b><span><em>2 €</em> jeden Monat</span></div>
-          <div class="rate"><b>Vierteljährlich</b><span><em>6 €</em> alle 3 Monate</span></div>
-        </div>
-        <form class="pform" data-partner="creator">
-          <input name="tiktok" placeholder="TikTok Name" required>
-          <input name="mail" type="email" placeholder="E-Mail" required>
-          <input name="follower" placeholder="Follower ungefähr">
-          <input name="info" placeholder="Wo empfiehlst du TikOne? (LIVE, Discord …)">
-          <button class="btn btn-primary btn-block" type="submit">Als Creator bewerben</button>
+    </details>
+  </section>
+  <section class="wrap block questions" id="faq">
+    <h2>Häufige Fragen</h2>
+    <div>
+      <details id="so-gehts"><summary>Kann ich TikOne vor dem ersten LIVE testen?</summary><p>Ja. Lade TikOne für Windows herunter und öffne im Dashboard „Test“. Damit kannst du Geschenke, Follows und Nachrichten simulieren, bevor du LIVE gehst.</p></details>
+      <details><summary>Brauche ich mein TikTok Passwort?</summary><p>Nein. Dein öffentlicher TikTok Name reicht aus.</p></details>
+      <details><summary>Welche Programme kann ich nutzen?</summary><p>Die Overlays funktionieren mit TikTok LIVE Studio, OBS Studio, Streamlabs und Meld. TikOne installiert Updates automatisch beim Beenden.</p></details>
+      <details><summary>Wann kann ich Pro kündigen?</summary><p>Kündigst du während der drei Testtage, zahlst du nichts. Danach kannst du zum Ende des jeweiligen Abrechnungszeitraums kündigen. Gekaufte Spiele behältst du.</p></details>
+      <details><summary>Was bietet mir Viral Sky?</summary><p>Du bekommst Hilfe bei Technik, TikTok Regeln und Reichweite. Dazu kommen Schulungen, Events und persönliche Auswertungen deiner Streams. Öffne die <a data-agency href="#agentur">Einladung in TikTok</a>, um kostenlos beizutreten.</p></details>
+      <details id="partner"><summary>Wie werde ich mit meiner Agentur Partner?</summary>
+        <p>Bewirb dich für einen Rabattcode für beide Laufzeiten von Pro. Der Rabatt geht ganz an deine Creator. Deine Agentur erhält keine Provision.</p>
+        <form data-partner="agency">
+          <label>Name der Agentur<input required name="agency"></label>
+          <label>Ansprechpartner<input required name="contact"></label>
+          <label>Mailadresse<input required type="email" name="mail"></label>
+          <label>Anzahl der Creator (optional)<input name="creators"></label>
+          <label>Wunschcode (optional)<input name="code"></label>
+          <button class="btn" type="submit">Bewerbung im Mailprogramm öffnen</button>
         </form>
-      </div>
-      <div class="partner">
-        <h3>Agentur Partner</h3>
-        <p>Bewirb dich für einen eigenen Rabattcode. Deine Creator zahlen damit weniger für TikOne. Die Agentur bekommt keine Provision, der Vorteil geht komplett an deine Creator.</p>
-        <ul class="checks"><li>Eigener Rabattcode mit Namen deiner Agentur</li><li>Gilt für Pro monatlich und vierteljährlich</li><li>Einfach an deine Creator weitergeben</li></ul>
-        <form class="pform" data-partner="agency">
-          <input name="agency" placeholder="Name der Agentur" required>
-          <input name="contact" placeholder="Ansprechpartner" required>
-          <input name="mail" type="email" placeholder="E-Mail" required>
-          <input name="creators" placeholder="Wie viele Creator?">
-          <input name="code" placeholder="Wunsch Code, z. B. AGENTUR10">
-          <button class="btn btn-primary btn-block" type="submit">Als Agentur bewerben</button>
-        </form>
-      </div>
+        <p>Du erreichst uns auch unter <a href="mailto:tikonesupport@gmail.com">tikonesupport@gmail.com</a>.</p>
+      </details>
     </div>
-    <p class="pnote">Die Bewerbung öffnet dein E-Mail Programm. Klappt das nicht, schreib uns an <a href="mailto:tikonesupport@gmail.com">tikonesupport@gmail.com</a>.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="logo" href="./"><img src="img/logo-mark.png" alt="">TikOne</a>
+  <a href="#partner">Partner werden</a><a href="mailto:tikonesupport@gmail.com">Kontakt</a>
+  <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button data-cookie-settings>Cookie Einstellungen</button>
+  <p>© <span id="year">2026</span> TikOne ist ein unabhängiges Produkt und steht in keiner Verbindung zu TikTok oder ByteDance Ltd.</p>
+</div></footer>
+<dialog aria-labelledby="spielname">
+  <button class="close round" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  <img alt="">
+  <div><h2 id="spielname"></h2><p></p><div class="price"></div>
+    <small>Einmaliger Kauf in TikOne, auch ohne Pro</small>
+    <a class="btn primary" data-download href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe">TikOne herunterladen</a>
   </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section class="s" id="faq">
-  <div class="wrap">
-    <div class="s-head"><div class="k">FAQ</div><h2>Häufige Fragen</h2></div>
-    <div class="faq">
-      <details><summary>Was bringt mir die Viral Sky Agentur?</summary><p>Eine TikTok Agentur ist für Creator komplett kostenlos. Wir helfen dir beim Streamen auf TikTok LIVE, zeigen dir, wie interaktive Spiele funktionieren, und unterstützen dich bei vielem mehr. Dazu bekommst du TikOne Pro kostenlos, solange du in der Agentur bist. Das alles kostet dich nichts.</p></details>
-      <details><summary>Gibt es eine kostenlose Version?</summary><p>Kostenlos ist TikOne nur für Creator der Viral Sky Agentur. Pro kannst du 3 Tage kostenlos testen. Kündigst du in dieser Zeit, zahlst du nichts.</p></details>
-      <details><summary>Was kostet der erste Monat?</summary><p>Beim monatlichen Abo zahlst du im ersten Monat nur 4,99 € statt 9,99 €. Davor kannst du 3 Tage kostenlos testen. Vierteljährlich kostet Pro 23,99 € alle 3 Monate.</p></details>
-      <details><summary>Muss ich Spiele extra bezahlen?</summary><p>Spiele wie Schneesturm oder Parkour Bombe kaufst du einmal und behältst sie für immer. Du brauchst dafür kein Pro Abo: Du lädst TikOne herunter, kaufst das Spiel und spielst es mit deinem LIVE. Für Creator der Viral Sky Agentur sind alle Spiele kostenlos.</p></details>
-      <details><summary>Brauche ich mein TikTok Passwort?</summary><p>Nein. TikOne braucht nur deinen öffentlichen TikTok Namen. Wir fragen niemals nach deinem Passwort.</p></details>
-      <details><summary>Muss ich LIVE sein, um TikOne zu testen?</summary><p>Nein. Mit dem Test Modus kannst du Geschenke, Follows und Chat Nachrichten simulieren und alle Overlays vorab einrichten.</p></details>
-      <details><summary>Funktioniert TikOne mit TikTok LIVE Studio?</summary><p>Ja. Jedes Overlay ist eine Browser Quelle mit transparentem Hintergrund. Das klappt in TikTok LIVE Studio, OBS, Streamlabs und Meld.</p></details>
-      <details><summary>Bekomme ich Updates automatisch?</summary><p>Ja. TikOne lädt neue Versionen im Hintergrund und installiert sie, wenn du das Programm beendest. Nie mitten im LIVE.</p></details>
-      <details><summary>Kann ich jederzeit kündigen?</summary><p>Ja. Das monatliche Abo ist monatlich kündbar, das vierteljährliche zum Ende der 3 Monate. Danach sind die Funktionen gesperrt, bis du wieder ein Abo abschließt oder der Viral Sky Agentur beitrittst. Gekaufte Spiele kannst du weiter spielen.</p></details>
-      <details><summary>Ist TikOne ein offizielles TikTok Produkt?</summary><p>Nein. TikOne ist ein unabhängiges Tool und steht in keiner Verbindung zu TikTok oder ByteDance.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-<section class="s s-last">
-  <div class="wrap">
-    <div class="cta">
-      <h2>Bereit für deinen<br><em>besten LIVE?</em></h2>
-      <p>Teste TikOne 3 Tage kostenlos oder schalte mit der Agentur sofort alles frei.</p>
-      <div class="hero-cta center">
-        <a href="#agentur" class="btn btn-primary btn-xl" data-agency>Mit der Agentur alles freischalten</a>
-        <a href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download class="btn btn-line btn-xl">Für Windows herunterladen</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><a href="#" class="logo" style="margin-bottom:12px"><i>TO</i>TikOne</a><p>Dein LIVE. Deine Regeln.<br>Interaktive Tools für TikTok Streamer.</p></div>
-      <div><h4>Produkt</h4><a href="#funktionen">Funktionen</a><a href="#preise">Preise</a><a href="#agentur">Agentur</a><a href="#partner">Partner werden</a></div>
-      <div><h4>Hilfe</h4><a href="#faq">FAQ</a><a href="mailto:tikonesupport@gmail.com">tikonesupport@gmail.com</a></div>
-      <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#" data-cookie-settings>Cookie Einstellungen</a></div>
-    </div>
-    <div class="legal">
-      <span>© <span id="year">2026</span> TikOne</span>
-      <span>TikOne ist kein offizielles Produkt von TikTok und steht in keiner Verbindung zu TikTok oder ByteDance Ltd.</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Alle Agentur Knöpfe öffnen die Einladung in TikTok
-  document.querySelectorAll('[data-agency]').forEach((a) => {
-    a.href = window.AGENCY_URL; a.target = '_blank'; a.rel = 'noopener';
-  });
-
-  // Pro kostenlos testen: zum Kauf Link, sobald die App öffentlich ist, sonst zu den Preisen
-  if (window.DOWNLOAD_READY && window.PRO_TRIAL_URL) document.querySelectorAll('[data-pro-trial]').forEach((a) => {
-    a.href = window.PRO_TRIAL_URL; a.target = '_blank'; a.rel = 'noopener';
-  });
-
-  // Solange die App noch nicht öffentlich ist: Download Knöpfe zeigen „Bald verfügbar“
-  if (!window.DOWNLOAD_READY) document.querySelectorAll('[data-download]').forEach((a) => {
-    a.removeAttribute('href'); a.classList.add('btn-soon'); a.setAttribute('aria-disabled', 'true');
-    a.textContent = a.classList.contains('btn-sm') ? 'Bald verfügbar' : 'Download bald verfügbar';
-  });
-</script>
-<script>
-// Partner Bewerbung: E-Mail mit allen Angaben vorbereiten
-document.querySelectorAll('[data-partner]').forEach(function (f) {
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var agency = f.dataset.partner === 'agency', lines = [];
-    f.querySelectorAll('input').forEach(function (i) { if (i.value.trim()) lines.push(i.placeholder.replace(/\?.*$|,.*$/, '') + ': ' + i.value.trim()); });
-    var subject = agency ? 'Agentur Partner: ' + f.agency.value : 'Creator Partner: ' + f.tiktok.value;
-    location.href = 'mailto:tikonesupport@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Bewerbung als ' + (agency ? 'Agentur' : 'Creator') + ' Partner\n\n' + lines.join('\n'));
-  });
-});
-</script>
-<script src="cookies.js"></script>
+</dialog>
 </body>
 </html>
