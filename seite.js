@@ -14,8 +14,6 @@ function showGame(game) {
   $('#spielname').textContent = game.querySelector('b').textContent;
   $('dialog img').src = game.querySelector('img').src;
   $('dialog p').textContent = game.dataset.description;
-  const price = game.querySelector('span').cloneNode(true);
-  $('dialog .price').replaceChildren(price, price.querySelector('s') ? ' Startangebot' : '');
   dialog.showModal();
   schedule();
 }

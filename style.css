@@ -145,7 +145,7 @@ article .btn { margin-top: auto; align-self: start }
 .catalog button { display: grid; grid-template-columns: 44px auto 1fr; text-align: left; align-items: center; gap: 14px; border-radius: 12px; padding: 10px }
 .catalog button:hover { background: var(--paper) }
 .catalog img { width: 44px; height: 58px; object-fit: cover; border-radius: 6px }
-.catalog span { text-align: right; white-space: nowrap }
+.catalog span { text-align: right; white-space: nowrap; color: var(--muted); font-size: 14px }
 s { color: var(--muted); font-size: 14px; font-weight: 500; margin-right: 4px }
 .questions { align-items: start }
 .questions h2 { margin-top: 12px }
