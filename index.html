@@ -13,13 +13,13 @@
   <link rel="icon" href="img/logo-mark.png">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/nordlicht.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
   <script>
     window.DOWNLOAD_READY = true;
     window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
     window.PRO_TRIAL_URL = ''; // Während der Beta führt der Test zum Download.
   </script>
-  <script src="seite.js?v=20" defer></script>
+  <script src="seite.js?v=21" defer></script>
 </head>
 <body class="home">
 <header class="nav">
@@ -95,12 +95,12 @@
         <small><span class="download-note">Download für Windows · </span>Alle Preise inkl. MwSt.</small>
       </div>
       <div id="katalog" class="catalog" hidden>
-        <button data-description="Schaufle den Weg frei, während dein Chat mit jedem Geschenk neuen Schnee aufs Feld wirft."><img src="img/schneesturm.webp" alt=""><b>Schneesturm</b></button>
-        <button data-description="Schmilz eine Million Einheiten Eis. Deine Zuschauer können dir helfen oder den Gletscher wieder wachsen lassen."><img src="img/gletscherschmelzen.jpg" alt=""><b>Gletscherschmelzen</b></button>
-        <button data-description="Ein Monster folgt dir durch dunkle Gänge. Bleib leise und hoffe, dass dein Chat keinen Lärm macht."><img src="img/psst.webp" alt=""><b>Psst</b></button>
-        <button data-description="Bring die Bombe rechtzeitig ins Ziel. Dein Chat schenkt dir Zeit oder wirft dich um mehrere Level zurück."><img src="img/parkourbombe.webp" alt=""><b>Parkour Bombe</b></button>
-        <button data-description="Pflanze Baumwolle auf 1000 Feldern. Dein Chat schickt dir einen Traktor oder einen ganzen Schwarm Bienen."><img src="img/feldfieber.webp" alt=""><b>Feldfieber</b></button>
-        <button data-description="Fälle Bäume und pass auf die Bären auf. Mit Geschenken greift dein Chat ins Spiel ein."><img src="img/baerenalarm.webp" alt=""><b>Bärenalarm</b></button>
+        <button data-clip="clips/schneesturm.mp4" data-description="Schaufle den Weg frei, während dein Chat mit jedem Geschenk neuen Schnee aufs Feld wirft."><img src="img/schneesturm.webp" alt=""><b>Schneesturm</b></button>
+        <button data-clip="clips/gletscherschmelzen.mp4" data-description="Schmilz eine Million Einheiten Eis. Deine Zuschauer können dir helfen oder den Gletscher wieder wachsen lassen."><img src="img/gletscherschmelzen.jpg" alt=""><b>Gletscherschmelzen</b></button>
+        <button data-clip="clips/psst.mp4" data-description="Ein Monster folgt dir durch dunkle Gänge. Bleib leise und hoffe, dass dein Chat keinen Lärm macht."><img src="img/psst.webp" alt=""><b>Psst</b></button>
+        <button data-clip="clips/parkourbombe.mp4" data-description="Bring die Bombe rechtzeitig ins Ziel. Dein Chat schenkt dir Zeit oder wirft dich um mehrere Level zurück."><img src="img/parkourbombe.webp" alt=""><b>Parkour Bombe</b></button>
+        <button data-clip="clips/feldfieber.mp4" data-description="Pflanze Baumwolle auf 1000 Feldern. Dein Chat schickt dir einen Traktor oder einen ganzen Schwarm Bienen."><img src="img/feldfieber.webp" alt=""><b>Feldfieber</b></button>
+        <button data-clip="clips/baerenalarm.mp4" data-description="Fälle Bäume und pass auf die Bären auf. Mit Geschenken greift dein Chat ins Spiel ein."><img src="img/baerenalarm.webp" alt=""><b>Bärenalarm</b></button>
       </div>
     </div>
     <aside id="agentur"><p><b>Bei Viral Sky?</b> Als Mitglied nutzt du Pro kostenlos.</p><a href="#agentur" data-agency>Zur Einladung <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a></aside>
@@ -135,7 +135,8 @@
 </div></footer>
 <dialog aria-labelledby="spielname">
   <button class="close round" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-  <img alt="">
+  <video muted playsinline loop controls preload="none" aria-labelledby="spielname"></video>
+  <img alt="" hidden>
   <div><h2 id="spielname"></h2><p></p><small>Mit allen Spielen in Pro enthalten</small>
     <a class="btn primary" data-download href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe">TikOne herunterladen</a>
   </div>

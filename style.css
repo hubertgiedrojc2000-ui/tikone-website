@@ -97,6 +97,13 @@ h1 em { position: relative; display: inline-block; font-style: normal; color: va
 }
 .cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #ffffff5e }
 .cover img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .5s }
+.cover video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .25s }
+.cover video.playing { opacity: 1 }
+.cover[data-pos="0"]:not(:has(.playing))::before {
+  content: ""; position: absolute; z-index: 1; bottom: 5%; right: 8%;
+  width: 18%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #ffffff80;
+  background: #04131ebf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M7 4v16l13-8Z'/%3E%3C/svg%3E") center/58% no-repeat;
+}
 .cover[data-pos="0"] { opacity: 1; z-index: 2; transform: translateX(-50%); cursor: zoom-in }
 .cover[data-pos="-1"], .cover[data-pos="1"] { opacity: 1; z-index: 1; filter: brightness(.83) }
 .cover[data-pos="-1"] { transform: translate(-117%, 4%) rotate(-12deg) rotateY(10deg) scale(.83) }
@@ -153,12 +160,12 @@ dialog {
 }
 dialog[open] { display: grid; grid-template-columns: 36% 1fr; align-items: center }
 dialog::backdrop { background: #01080ed9 }
-dialog img { width: 100%; height: 100%; object-fit: cover }
+dialog :is(img,video) { display: block; width: 100%; aspect-ratio: 9/16; object-fit: contain; background: var(--bg) }
 dialog > div { padding: 48px 30px 32px; min-width: 0 }
 dialog h2 { font-size: clamp(22px, 4vw, 32px); overflow-wrap: anywhere }
 dialog p { margin-bottom: 18px }
 dialog small { display: block; margin-bottom: 20px }
-.close { position: absolute; right: 10px; top: 10px; background: var(--bg) }
+.close { position: absolute; z-index: 1; right: 10px; top: 10px; background: var(--bg) }
 body:has(dialog[open]) { overflow: hidden }
 
 /* Panorama über der Galerie */
@@ -388,7 +395,7 @@ aside b { color: white }
 }
 @media (max-width: 680px) {
   dialog[open] { grid-template-columns: 1fr }
-  dialog img { height: min(37dvh, 330px); object-fit: contain; background: var(--bg) }
+  dialog :is(img,video) { height: min(49dvh, 480px) }
   dialog > div { padding: 24px }
   dialog h2 { font-size: clamp(20px, 6vw, 28px); margin-bottom: 14px }
   dialog p { font-size: 14px }

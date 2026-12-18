@@ -2,6 +2,8 @@ const $ = selector => document.querySelector(selector);
 const gallery = $('.gallery');
 const stage = $('.stage');
 const dialog = $('dialog');
+const player = $('dialog video');
+const fallback = $('dialog img');
 const games = [...document.querySelectorAll('.catalog button')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let index = 0;
@@ -9,13 +11,57 @@ let paused = reduced.matches;
 let visible = false;
 let timer;
 let touching = false;
+let preview = null;
+
+// Erst die bewusste Auswahl lädt einen Clip. Beim automatischen Wechsel bleiben die Titelbilder stehen.
+function playMuted(video) {
+  video.muted = true;
+  video.play().catch(() => {
+    // Bei gesperrtem Autostart bleiben die Bedienelemente im Spielfenster verfügbar.
+  });
+}
+
+function release(video) {
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+}
+
+function setPreview(game) {
+  if (preview) {
+    release(preview);
+    preview.remove();
+    preview = null;
+  }
+  if (!game || reduced.matches || paused) return;
+  preview = document.createElement('video');
+  preview.playsInline = true;
+  preview.loop = true;
+  preview.preload = 'none';
+  preview.setAttribute('aria-hidden', 'true');
+  preview.onplaying = e => e.target.classList.add('playing');
+  preview.onerror = e => e.target.classList.remove('playing');
+  preview.src = game.dataset.clip;
+  covers[index].append(preview);
+}
+
+player.onerror = () => {
+  if (!player.hasAttribute('src')) return;
+  player.hidden = true;
+  fallback.hidden = false;
+};
 
 function showGame(game) {
   $('#spielname').textContent = game.querySelector('b').textContent;
-  $('dialog img').src = game.querySelector('img').src;
+  fallback.src = game.querySelector('img').src;
+  fallback.hidden = true;
+  player.hidden = false;
+  player.poster = fallback.src;
+  player.src = game.dataset.clip;
   $('dialog p').textContent = game.dataset.description;
   dialog.showModal();
   schedule();
+  if (!reduced.matches) playMuted(player);
 }
 
 const covers = games.map((game, i) => {
@@ -29,7 +75,7 @@ const covers = games.map((game, i) => {
   return button;
 });
 
-function select(i) {
+function select(i, manual = true) {
   index = (i + games.length) % games.length;
   covers.forEach((card, j) => {
     const offset = (j - index + games.length) % games.length;
@@ -40,15 +86,20 @@ function select(i) {
   });
   $('.current span').textContent = games[index].querySelector('b').textContent;
   $('.current i').style.setProperty('--position', index);
+  setPreview(manual ? games[index] : null);
   schedule();
 }
 
 function schedule() {
   clearTimeout(timer);
   const focused = gallery.querySelector(':focus-visible:not(.pause)');
-  const stopped = paused || !visible || document.hidden || dialog.open || !!focused || touching;
-  gallery.classList.toggle('still', stopped);
-  if (!stopped) timer = setTimeout(() => select(index + 1), 6500);
+  const stopped = paused || !visible || document.hidden || dialog.open || touching;
+  if (preview) {
+    if (stopped) preview.pause();
+    else if (preview.paused) playMuted(preview);
+  }
+  gallery.classList.toggle('still', stopped || !!focused);
+  if (!stopped && !focused) timer = setTimeout(() => select(index + 1, false), preview ? 9500 : 6500);
 }
 
 function setPaused(value) {
@@ -69,7 +120,11 @@ dialog.addEventListener('click', e => {
   const r = dialog.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
 });
-dialog.addEventListener('close', schedule);
+dialog.addEventListener('close', () => {
+  if (dialog.open) return;
+  release(player);
+  schedule();
+});
 gallery.addEventListener('keydown', e => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   e.preventDefault();
@@ -80,7 +135,10 @@ gallery.addEventListener('keydown', e => {
 gallery.addEventListener('focusin', schedule);
 gallery.addEventListener('focusout', () => requestAnimationFrame(schedule));
 document.addEventListener('visibilitychange', schedule);
-reduced.addEventListener('change', () => setPaused(reduced.matches));
+reduced.addEventListener('change', () => {
+  if (reduced.matches) player.pause();
+  setPaused(reduced.matches);
+});
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   schedule();
@@ -109,7 +167,7 @@ stage.addEventListener('pointercancel', () => { touching = false; schedule(); })
 stage.addEventListener('click', e => {
   if (swiped && e.detail) e.stopPropagation();
 }, true);
-select(0);
+select(0, false);
 setPaused(paused);
 
 const toggle = $('.toggle');
