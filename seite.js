@@ -140,7 +140,10 @@ function external(link, url) {
   link.rel = 'noopener';
 }
 document.querySelectorAll('[data-agency]').forEach(a => external(a, window.AGENCY_URL));
-if (window.DOWNLOAD_READY && window.PRO_TRIAL_URL) external($('[data-pro-trial]'), window.PRO_TRIAL_URL);
+if (window.DOWNLOAD_READY && window.PRO_TRIAL_URL) {
+  external($('[data-pro-trial]'), window.PRO_TRIAL_URL);
+  $('.download-note').hidden = true;
+}
 if (!window.DOWNLOAD_READY) document.querySelectorAll('[data-download]').forEach(a => {
   a.removeAttribute('href');
   a.setAttribute('aria-disabled', 'true');
@@ -154,3 +157,98 @@ $('[data-partner]').onsubmit = e => {
   location.href = 'mailto:tikonesupport@gmail.com?subject=' + encodeURIComponent('Agentur Partner: ' + form.elements.agency.value)
     + '&body=' + encodeURIComponent('Bewerbung als Agentur Partner\n\n' + lines.join('\n'));
 };
+
+// Schnee und Spielkarten reagieren gemeinsam auf die Pausentaste.
+for (let i = 0; i < 48; i++) {
+  const flake = document.createElement('i');
+  const duration = 7 + Math.random() * 12;
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.width = 1 + Math.random() * 3 + 'px';
+  flake.style.animationDuration = duration + 's';
+  flake.style.animationDelay = -Math.random() * duration + 's';
+  $('.snow').append(flake);
+}
+stage.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || reduced.matches || gallery.classList.contains('still')) return;
+  const r = stage.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5;
+  const y = (e.clientY - r.top) / r.height - .5;
+  stage.style.setProperty('--tilt', 'rotateX(' + (-10*y) + 'deg) rotateY(' + (14*x) + 'deg)');
+});
+stage.addEventListener('pointerleave', () => stage.style.removeProperty('--tilt'));
+
+const allGames = $('.inline-link');
+allGames.onclick = () => {
+  const panel = $('#katalog');
+  panel.hidden = !panel.hidden;
+  allGames.setAttribute('aria-expanded', String(!panel.hidden));
+  if (!panel.hidden) panel.scrollIntoView({block: 'nearest'});
+};
+
+// Die Demo bleibt im Browser. Der Zeiger trifft die Mitte des ausgelosten Feldes.
+const points = [50, 20, 100, 30, 200, 10, 75, 25];
+const disc = $('.disc');
+points.forEach((value,i) => {
+  const label = document.createElement('b');
+  label.textContent = value;
+  label.style.transform = 'rotate(' + i*45 + 'deg)';
+  disc.append(label);
+});
+let angle = 0;
+let likes = 70;
+const effects = $('.preview');
+function react(button, message) {
+  $('.alert img').src = button.querySelector('img').src;
+  $('.alert span').textContent = message;
+  if (reduced.matches) return;
+  $('.alert').animate([
+    {transform:'translateY(8px) scale(.93)'}, {transform:'scale(1.05)'}, {transform:'none'}
+  ],{duration:420,easing:'ease-out'});
+  for (let i=0; i<10; i++) {
+    const piece = button.querySelector('img').cloneNode();
+    piece.className = 'particle';
+    effects.append(piece);
+    const x = Math.random()*220-110;
+    const y = -80-Math.random()*130;
+    const flight = piece.animate([
+      {transform:'scale(.25)',opacity:0},
+      {opacity:1,offset:.18},
+      {transform:'translate('+x+'px,'+y+'px) rotate('+x+'deg)',opacity:0}
+    ],{duration:850+Math.random()*600,easing:'ease-out'});
+    flight.onfinish = () => piece.remove();
+  }
+}
+$('.triggers').addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.dataset.event === 'spin') {
+    const choice = Math.floor(Math.random()*points.length);
+    angle += 1080 + (720 - choice*45 - angle%360)%360;
+    disc.style.transform = 'rotate('+angle+'deg)';
+    const duration = reduced.matches ? 0 : 2400;
+    button.disabled = true;
+    react(button, 'Das Rad dreht sich');
+    setTimeout(() => {
+      button.disabled = false;
+      react(button, 'Du gewinnst '+points[choice]+' Punkte!');
+    },duration);
+  } else if (button.dataset.event === 'like') {
+    likes = likes === 100 ? 10 : likes + 10;
+    $('.goal i').style.width = likes + '%';
+    $('.goal output').value = likes + ' / 100';
+    react(button, likes === 100 ? 'Ziel erreicht!' : '10 Likes von dir');
+  } else {
+    react(button, 'Danke für deinen Follow!');
+  }
+});
+
+const appear = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    appear.unobserve(target);
+    if (!reduced.matches) target.animate([
+      {opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}
+    ],{duration:550,easing:'ease-out'});
+  }
+}, {threshold:.08});
+document.querySelectorAll('.preview, .lab-copy, .deal, .questions').forEach(el => appear.observe(el));
