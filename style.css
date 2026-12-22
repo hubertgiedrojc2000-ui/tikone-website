@@ -280,9 +280,11 @@ details[open] > :is(p, form) { animation: arrive .3s ease-out }
 }
 .benefits h2 { font-size: clamp(36px,4vw,60px); margin-bottom: 16px; letter-spacing: -.06em }
 .benefits p { color: #20394c; font-size: clamp(17px,1.6vw,22px); line-height: 1.5; font-weight: 650 }
+.benefits p + p { margin-top: 12px; font-size: 16px; font-weight: 500 }
 .inline-link { margin-top: 22px; border-bottom: 1px solid; padding-bottom: 3px }
 .inline-link[aria-expanded=true] svg { transform: rotate(180deg) }
 .billing { text-align: center }
+.billing .welcome { color: inherit; margin-bottom: 16px; text-align: left; line-height: 1.5; text-wrap: pretty }
 .billing small { color: #354e60; display: block; margin-top: 14px }
 .billing .btn { width: 100%; margin-top: 22px }
 .rate { display: grid; align-items: center; grid-template-columns: 43% 1fr; gap: 4%; text-align: left; font-size: 15px; line-height: 1.45 }
