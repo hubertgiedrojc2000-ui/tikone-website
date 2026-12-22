@@ -197,14 +197,15 @@ h1 em svg:not([fill]) {
 }
 @keyframes draw { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
 .lead { color: #e2ecf6; max-width: 430px }
-.actions, .demo-link, .app-link, aside, aside a, .inline-link { display: flex; align-items: center }
+.actions, .demo-link, aside, aside a, .inline-link { display: flex; align-items: center }
 .actions { gap: 24px }
-.demo-link, .app-link, aside a, .inline-link { gap: 9px; font-size: 15px; font-weight: 700 }
+.demo-link, aside a, .inline-link { gap: 9px; font-size: 15px; font-weight: 700 }
 .demo-link svg { width: 24px; height: 24px }
-.demo-link:hover, .app-link:hover, aside a { color: var(--accent) }
-.btn, .triggers button, .cover img, .catalog button { transition: transform .24s, background .24s, border-color .24s }
-.btn:hover, .triggers button:hover, .catalog button:hover { transform: translateY(-3px) }
-.btn:active, .triggers button:active { transform: scale(.97) }
+aside a svg { width: 16px }
+.demo-link:hover, aside a { color: var(--accent) }
+.btn, .cover img, .catalog button { transition: transform .24s, background .24s, border-color .24s }
+.btn:hover, .catalog button:hover { transform: translateY(-3px) }
+.btn:active { transform: scale(.97) }
 .btn.primary { box-shadow: inset 0 1px #ffffff38, 0 4px #971631 }
 .btn.primary:active { box-shadow: none }
 .gallery { scroll-margin-block: 36px }
@@ -220,56 +221,85 @@ dialog[open] { animation: arrive .3s ease-out }
 dialog h2 { letter-spacing: -.04em }
 details[open] > :is(p, form) { animation: arrive .3s ease-out }
 
-/* Die Vorschau zeigt drei Reaktionen auf Ereignisse im Stream. */
-.lab {
-  display: grid; grid-template-columns: .87fr 1.13fr; gap: 5%; align-items: center;
-  border: 0; padding-block: clamp(42px,4vw,70px) clamp(58px,6vw,96px);
+/* Die Demo ist eine kurze Runde aus dem echten Spiel. */
+@font-face {
+  font-family: Luckiest;
+  src: url("demo/LuckiestGuy-Regular.ttf");
+  font-display: swap;
 }
-.lab h2 { margin-bottom: 14px; text-wrap: balance }
+.lab { border: 0; padding-block: clamp(42px,4vw,70px) clamp(58px,6vw,96px) }
+.lab-copy { display: grid; grid-template-columns: 1fr minmax(0,470px); gap: 12px 6%; align-items: end; margin-bottom: 26px }
+.lab h2 { margin: 0; text-wrap: balance }
 .lab h2 em { font-style: normal; color: var(--accent) }
-.triggers { display: flex; gap: 10px; margin-block: 26px 20px }
-.triggers button {
-  display: flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 14px;
-  background: #ffffff09; border: 1px solid #ffffff26; font-weight: 700; font-size: 14px;
+.lab-copy p { text-wrap: pretty }
+.lab-note { margin-top: 18px; font-size: 14px; text-wrap: pretty }
+.arena { position: relative; scroll-margin-block: 20px }
+.spielfeld {
+  position: relative; overflow: hidden; isolation: isolate; container-type: size;
+  aspect-ratio: 1160/610; max-height: 80svh; min-height: 420px; width: 100%;
+  border-radius: 26px; background: #a77fb0; box-shadow: 0 0 0 1px #ffffff2e, 0 20px 40px #01061966;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.triggers button:hover { background: #1c354d; border-color: #ffffff66 }
-.triggers button:disabled { cursor: wait; opacity: .6 }
-.triggers img { width: 32px; height: 32px; object-fit: contain; transition: transform .35s }
-.triggers button:hover img { transform: rotate(-15deg) scale(1.2) }
-.app-link { color: var(--muted); width: fit-content; font-size: 14px }
-.app-link svg, aside a svg { width: 16px }
-.preview {
-  position: relative; overflow: hidden; isolation: isolate; display: flex;
-  align-items: center; justify-content: center; gap: 8%; padding: 7% 6%;
-  border-radius: 26px; border: 1px solid #ffffff1a;
-  background: radial-gradient(#abccff1a 1px, transparent 1.4px) center / 16px 16px,
-    linear-gradient(125deg,#20395c,#10253c 65%,#0d394a);
+.spielfeld canvas, .poster { position: absolute; inset: 0; width: 100%; height: 100% }
+.spielfeld canvas { outline: none; cursor: pointer; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent }
+.poster { object-fit: cover; object-position: 50% 100%; transition: opacity .3s }
+video.poster { object-fit: contain; background: var(--bg) }
+.bereit .poster { opacity: 0; pointer-events: none }
+.anzeige { position: absolute; inset: 0; pointer-events: none }
+.anzeige p { color: white }
+.anzeige > p { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap }
+.arena:not(.laeuft) .anzeige > :not(.meter) { visibility: hidden }
+.arena:not(.bereit) .anzeige { display: none }
+.meter, .sprung, .zielzeit { font-family: Luckiest, sans-serif; font-weight: 400; line-height: 1; paint-order: stroke fill; -webkit-text-stroke: .15em #090c14 }
+.meter { top: 4.5cqh; font-size: clamp(32px,8.6cqh,54px); letter-spacing: .02em; color: #d5f6ff !important; text-shadow: 0 .1em #090c14 }
+.sprung { top: 34cqh; font-size: clamp(38px,11cqh,68px); color: #8ff5c6 !important; text-shadow: 0 .1em #090c14; animation: ploppen .25s ease-out }
+.sprung.minus { color: #ff8d92 !important }
+@keyframes ploppen { from { scale: .5 } 70% { scale: 1.12 } }
+.zielname {
+  top: 24cqh; font: 900 clamp(28px,8.4cqh,54px)/1 "Segoe UI Black", "Arial Black", Jakarta, sans-serif; letter-spacing: -.045em;
+  paint-order: stroke fill; -webkit-text-stroke: .135em #2b1630; text-shadow: 0 .075em #b93135, 0 .135em #2b1630;
 }
-.wheel {
-  width: 41%; aspect-ratio: 1; position: relative; flex: none; container-type: inline-size;
-  background: #fff; border: 4px solid white; border-radius: 50%; box-shadow: 0 6px #9aaccd,0 13px 15px #04132766;
+.zielname span { color: #ffda69 }
+.zielzeit { top: 46cqh; font-size: clamp(56px,17cqh,108px); scale: var(--puls,1); color: #ffca35 !important; -webkit-text-stroke-color: #301620 }
+.zielzeit.kritisch { color: #ff4537 !important }
+.hinweis { top: 19cqh; padding: 8px 16px; border-radius: 14px; background: #061322d9; font-size: 14px; font-weight: 650 }
+.hinweis kbd { font: inherit; font-weight: 750; padding: 1px 8px; margin-inline: 2px; border-radius: 6px; background: #ffffff26 }
+.hinweis kbd:not(:first-child):last-child { margin-left: 14px }
+.tippen { display: none }
+@media (pointer: coarse) { .tasten { display: none } .tippen { display: inline } }
+.kommentare { position: absolute; left: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 32% }
+.kommentare p {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; padding: 6px 13px; border-radius: 13px;
+  background: #061322a6; font-size: 14px; line-height: 1.45; animation: arrive .25s ease-out;
 }
-.wheel::after {
-  content: ""; position: absolute; top: -7%; left: 43%; width: 14%; aspect-ratio: .95;
-  clip-path: polygon(0 0,100% 0,50% 100%); background: white;
+.kommentare b { color: #ffd98a }
+.kommentare .du b { color: var(--accent) }
+.kommentare .gabe { background: #db2444e0; font-weight: 650 }
+.kommentare .gabe b { color: white }
+.kommentare .gabe img { width: 26px; height: 26px; object-fit: contain; margin-block: -3px }
+.kommentare .du { background: #0b5a5ce6 }
+.auftakt {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 20px; text-align: center; background: radial-gradient(closest-side,#0613228c,transparent);
 }
-.disc {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: repeating-conic-gradient(from -22.5deg,#4ce2d2 0deg 45deg,#30518a 45deg 90deg,#ff647b 90deg 135deg,#142c53 135deg 180deg);
-  transition: transform 2.4s cubic-bezier(.13,.74,.12,1);
+.auftakt .btn { font-size: 17px; min-height: 60px; padding-inline: 30px }
+.auftakt h3 { margin: 0 0 6px; font-size: clamp(24px,3vw,36px) }
+.auftakt p { color: white; text-wrap: balance }
+.auftakt a { font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px }
+.bereit .auftakt { background: #0613229c }
+.laut { position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; background: #061322a6 }
+.laut:hover { background: #061322 }
+.geschenke { position: absolute; right: 22px; bottom: 22px; display: grid; gap: 8px }
+.geschenke button {
+  display: flex; align-items: center; gap: 11px; padding: 7px 18px 7px 10px; border-radius: 15px; text-align: left;
+  background: #061322c7; border: 1px solid #ffffff2e; font-size: 13px; line-height: 1.35; color: #d3e2f0;
+  transition: transform .2s, background .2s, border-color .2s;
 }
-.disc b { position: absolute; inset: 0; padding-top: 5%; color: #081b34; text-align: center; font-size: 9cqw; font-weight: 800 }
-.disc b:nth-child(even) { color: white }
-.wheel img { position: absolute; border-radius: 50%; border: 3px solid white; inset: 33%; width: 34%; box-shadow: 0 3px 6px #0005 }
-.result { flex: 1; min-width: 0; font-size: clamp(13px,1.15vw,16px); font-weight: 750 }
-.alert, .goal { border-radius: 16px; padding: 14px 18px; background: #061322d9; border: 1px solid var(--line); line-height: 1.45 }
-.alert { display: flex; align-items: center; gap: 12px; min-height: 80px; background: #f3fbff; color: var(--bg) }
-.alert img { width: 42px; height: 42px; object-fit: contain }
-.goal { margin-top: 14px }
-.goal output { float: right; font-variant-numeric: tabular-nums }
-.goal div { margin-top: 10px; height: 8px; background: #ffffff24; border-radius: 6px }
-.goal i { display: block; width: 70%; height: 100%; background: var(--accent); border-radius: inherit; transition: width .4s }
-.particle { position: absolute; width: 8%; bottom: 12%; right: 24%; pointer-events: none }
+.geschenke button:hover { background: #17334d; border-color: #ffffff70; transform: translateY(-2px) }
+.geschenke button:active { transform: scale(.96) }
+.geschenke img { width: 38px; height: 38px; object-fit: contain }
+.geschenke b { display: block; color: white; font-size: 15px }
+.flug { position: fixed; z-index: 5; pointer-events: none; object-fit: contain }
 
 /* Beide Laufzeiten gehören zu demselben Abo. */
 .offer { padding-top: 0; border-top: 0 }
@@ -298,14 +328,8 @@ aside { gap: 10px 22px; justify-content: center; flex-wrap: wrap; margin-top: 28
 aside b { color: white }
 
 @media (max-width: 1100px) {
-  .lab { grid-template-columns: 42% 54%; gap: 4% }
-  .triggers button { flex-direction: column; padding: 12px 8px; flex: 1 }
-  .triggers { max-width: 390px }
   .actions { gap: 16px }
   .copy .btn { padding-inline: 16px; font-size: 15px }
-  .preview { gap: 6%; padding-inline: 4% }
-  .alert, .goal { padding: 10px 12px }
-  .alert img { width: 32px; height: 32px }
   .deal { padding-inline: 5% }
   .rate { font-size: 14px }
   .catalog button { font-size: 13px; gap: 8px }
@@ -314,7 +338,6 @@ aside b { color: white }
   .actions { gap: 12px }
   .demo-link, .actions .btn { font-size: 14px; gap: 8px }
   .actions .btn { padding-inline: 12px }
-  .triggers button { font-size: 13px; padding-inline: 4px }
   .landscape { background-position: 55% center }
 }
 @media (max-width: 860px) {
@@ -324,11 +347,17 @@ aside b { color: white }
       url('img/nordlicht.webp') 75% bottom / auto 94% no-repeat;
   }
   .actions { justify-content: center }
-  .lab { grid-template-columns: 1fr; gap: 26px; text-align: center; max-width: 610px }
-  .triggers, .app-link { margin-inline: auto }
-  .triggers button { flex-direction: row; flex: auto; justify-content: center }
-  .preview { text-align: left; padding: 7% }
-  .alert { min-height: 65px }
+  .lab-copy { grid-template-columns: 1fr; text-align: center; margin-bottom: 20px }
+  .lab-note { text-align: center }
+  .spielfeld { aspect-ratio: 4/3.6; max-height: 66svh; border-radius: 20px }
+  .geschenke { position: static; grid-template-columns: repeat(4,1fr); margin-top: 10px }
+  .geschenke button { flex-direction: column; gap: 3px; padding: 9px 4px; text-align: center; background: #ffffff0d }
+  .kommentare { left: 12px; bottom: auto; top: 17cqh; max-width: 62%; gap: 4px }
+  .kommentare p { font-size: 12.5px; padding: 4px 10px; border-radius: 10px }
+  .kommentare p:nth-last-child(n+3) { display: none }
+  .hinweis { top: 34cqh; font-size: 13px }
+  .zielname { top: 32.5cqh }
+  .laut { right: 12px; top: 12px }
   .deal { gap: 28px 4%; padding-inline: 4% }
   .catalog { grid-template-columns: 1fr 1fr }
   .rate { font-size: 13px; grid-template-columns: 38% 1fr }
@@ -341,13 +370,6 @@ aside b { color: white }
   .actions { gap: 14px }
   .demo-link { font-size: 14px; gap: 6px }
   .lab { padding-top: 40px }
-  .triggers { margin-block: 18px 14px; gap: 8px }
-  .triggers button { flex-direction: column; font-size: 13px; padding: 9px 5px }
-  .preview { padding: 9% 4%; border-radius: 18px }
-  .alert, .goal { font-size: 12px; gap: 6px; padding: 8px 10px; border-radius: 12px }
-  .alert img { width: 26px; height: 26px }
-  .goal { margin-top: 10px }
-  .wheel { border-width: 3px }
   .deal { grid-template-columns: 1fr; padding: 28px 6%; border-radius: 20px }
   .benefits, aside { text-align: center }
   .inline-link { margin: 15px auto 0; font-size: 14px }

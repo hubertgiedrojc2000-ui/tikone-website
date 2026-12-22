@@ -249,62 +249,111 @@ allGames.onclick = () => {
   if (!panel.hidden) panel.scrollIntoView({block: 'nearest'});
 };
 
-// Die Demo bleibt im Browser. Der Zeiger trifft die Mitte des ausgelosten Feldes.
-const points = [50, 20, 100, 30, 200, 10, 75, 25];
-const disc = $('.disc');
-points.forEach((value,i) => {
-  const label = document.createElement('b');
-  label.textContent = value;
-  label.style.transform = 'rotate(' + i*45 + 'deg)';
-  disc.append(label);
-});
-let angle = 0;
-let likes = 70;
-const effects = $('.preview');
-function react(button, message) {
-  $('.alert img').src = button.querySelector('img').src;
-  $('.alert span').textContent = message;
-  if (reduced.matches) return;
-  $('.alert').animate([
-    {transform:'translateY(8px) scale(.93)'}, {transform:'scale(1.05)'}, {transform:'none'}
-  ],{duration:420,easing:'ease-out'});
-  for (let i=0; i<10; i++) {
-    const piece = button.querySelector('img').cloneNode();
-    piece.className = 'particle';
-    effects.append(piece);
-    const x = Math.random()*220-110;
-    const y = -80-Math.random()*130;
-    const flight = piece.animate([
-      {transform:'scale(.25)',opacity:0},
-      {opacity:1,offset:.18},
-      {transform:'translate('+x+'px,'+y+'px) rotate('+x+'deg)',opacity:0}
-    ],{duration:850+Math.random()*600,easing:'ease-out'});
-    flight.onfinish = () => piece.remove();
-  }
+// Die Demo ist eine kurze Runde aus dem echten Spiel. Sie lädt erst beim Start
+// und bleibt im Browser, gespeichert wird nichts.
+const arena = $('.arena');
+const intro = $('.auftakt');
+const play = intro.querySelector('button');
+const sound = $('.laut');
+const demoUrl = './demo/santarun.js?v=1';
+let demo = null;
+let loading = false;
+let soundOn = false;
+
+function finished({sekunden, treffer}) {
+  const title = intro.querySelector('h3');
+  const text = intro.querySelector('p');
+  title.textContent = 'Im Ziel nach ' + sekunden + ' Sekunden';
+  text.textContent = treffer ? (treffer === 1 ? 'Ein Schneeball hat' : treffer + ' Schneebälle haben') + ' dich erwischt.'
+    : 'Dich hat kein einziger Schneeball erwischt.';
+  title.hidden = text.hidden = intro.querySelector('a').hidden = false;
+  play.querySelector('span').textContent = 'Nochmal spielen';
+  showIntro(true);
 }
-$('.triggers').addEventListener('click', e => {
+function showIntro(value) {
+  intro.hidden = !value;
+  arena.classList.toggle('laeuft', !value);
+}
+// Ohne WebGL zeigt die Bühne stattdessen den Clip aus dem Spiel.
+function showClip() {
+  const video = document.createElement('video');
+  video.className = 'poster';
+  video.muted = video.loop = video.playsInline = video.controls = true;
+  video.src = 'clips/santarun.mp4';
+  $('.spielfeld').append(video);
+  intro.hidden = sound.hidden = $('.geschenke').hidden = $('.lab-note').hidden = true;
+  playMuted(video);
+}
+async function startDemo(gift) {
+  if (loading) return;
+  const label = play.querySelector('span');
+  const before = label.textContent;
+  loading = true;
+  label.textContent = 'Wird geladen';
+  try {
+    demo ??= await import(demoUrl).then(m => m.baueDemo(arena, {fertig: finished}));
+  } catch (error) {
+    console.warn('Die Demo konnte nicht starten.', error);
+    return showClip();
+  } finally {
+    loading = false;
+    label.textContent = before;
+  }
+  arena.classList.add('bereit');
+  showIntro(false);
+  if (soundOn) demo.ton(true);
+  demo.start();
+  $('.spielfeld canvas').focus({preventScroll:true});
+  const r = arena.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > innerHeight) arena.scrollIntoView({block:'center', behavior: reduced.matches ? 'auto' : 'smooth'});
+  if (gift) demo.geschenk(gift);
+}
+play.onclick = () => startDemo();
+sound.onclick = () => {
+  soundOn = !soundOn;
+  sound.setAttribute('aria-label', soundOn ? 'Ton ausschalten' : 'Ton einschalten');
+  sound.querySelector('.wellen').setAttribute('d', soundOn ? 'M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12' : 'm17 9 5 6m0-6-5 6');
+  demo?.ton(soundOn);
+  if (demo?.laeuft) $('.spielfeld canvas').focus({preventScroll:true});
+};
+$('.geschenke').addEventListener('click', e => {
   const button = e.target.closest('button');
   if (!button) return;
-  if (button.dataset.event === 'spin') {
-    const choice = Math.floor(Math.random()*points.length);
-    angle += 1080 + (720 - choice*45 - angle%360)%360;
-    disc.style.transform = 'rotate('+angle+'deg)';
-    const duration = reduced.matches ? 0 : 2400;
-    button.disabled = true;
-    react(button, 'Das Rad dreht sich');
-    setTimeout(() => {
-      button.disabled = false;
-      react(button, 'Du gewinnst '+points[choice]+' Punkte!');
-    },duration);
-  } else if (button.dataset.event === 'like') {
-    likes = likes === 100 ? 10 : likes + 10;
-    $('.goal i').style.width = likes + '%';
-    $('.goal output').value = likes + ' / 100';
-    react(button, likes === 100 ? 'Ziel erreicht!' : '10 Likes von dir');
-  } else {
-    react(button, 'Danke für deinen Follow!');
-  }
+  if (!demo?.laeuft) return startDemo(button.dataset.geschenk);
+  demo.geschenk(button.dataset.geschenk);
+  // Nach einem Klick gehört die Leertaste wieder dem Spiel, bei Tastaturbedienung bleibt der Knopf gewählt.
+  if (e.detail) $('.spielfeld canvas').focus({preventScroll:true});
+  if (reduced.matches) return;
+  const image = button.querySelector('img');
+  const from = image.getBoundingClientRect();
+  const to = $('.spielfeld').getBoundingClientRect();
+  const flying = image.cloneNode();
+  flying.className = 'flug';
+  flying.style.cssText = 'left:' + from.left + 'px;top:' + from.top + 'px;width:' + from.width + 'px;height:' + from.height + 'px';
+  document.body.append(flying);
+  const x = to.left + to.width / 2 - from.left - from.width / 2;
+  const y = to.top + to.height * .62 - from.top - from.height / 2;
+  flying.animate([
+    {transform:'none'},
+    {transform:'translate(' + x*.55 + 'px,' + (y*.55 - 70) + 'px) scale(1.7) rotate(-14deg)',offset:.55},
+    {transform:'translate(' + x + 'px,' + y + 'px) scale(.3)',opacity:.2}
+  ],{duration:520,easing:'ease-in-out'}).onfinish = () => flying.remove();
 });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !demo?.laeuft) return;
+  demo.stopp();
+  showIntro(true);
+  play.focus({preventScroll:true});
+});
+// Kurz bevor die Bühne ins Bild kommt, das Spiel schon mal holen.
+if (!navigator.connection?.saveData) new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  const link = document.createElement('link');
+  link.rel = 'modulepreload';
+  link.href = demoUrl;
+  document.head.append(link);
+}, {rootMargin:'300px'}).observe(arena);
 
 const appear = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
@@ -315,4 +364,4 @@ const appear = new IntersectionObserver(entries => {
     ],{duration:550,easing:'ease-out'});
   }
 }, {threshold:.08});
-document.querySelectorAll('.preview, .lab-copy, .deal, .questions').forEach(el => appear.observe(el));
+document.querySelectorAll('.arena, .lab-copy, .deal, .questions').forEach(el => appear.observe(el));

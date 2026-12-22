@@ -13,13 +13,13 @@
   <link rel="icon" href="img/logo-mark.png">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/nordlicht.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
   <script>
     window.DOWNLOAD_READY = true;
     window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
     window.PRO_TRIAL_URL = ''; // Während der Beta führt der Test zum Download.
   </script>
-  <script src="seite.js?v=22" defer></script>
+  <script src="seite.js?v=23" defer></script>
 </head>
 <body class="home">
 <header class="nav">
@@ -41,7 +41,7 @@
       <p class="lead">Acht Spiele, Alerts und Overlays für deinen Stream. Du bestimmst, was jedes Geschenk auslöst.</p>
       <div class="actions">
         <a class="btn primary" data-download href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe"><svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>TikOne herunterladen</a>
-        <a class="demo-link" href="#funktionen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>Zur Demo</a>
+        <a class="demo-link" href="#funktionen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>Demo spielen</a>
       </div>
       <p class="version"><b>App 3 Tage kostenlos testen</b> <span id="app-version">Version 0.1.33 Beta für Windows 10 und 11</span></p>
     </div>
@@ -61,25 +61,36 @@
   </section>
   <section class="wrap lab block" id="funktionen">
     <div class="lab-copy">
-      <h2>Jetzt bist du <em>der Chat.</em></h2>
-      <p>Probier aus, was im Stream passiert.</p>
-      <div class="triggers">
-        <button data-event="spin"><img src="img/gifts/rose.png" alt="">Rose senden</button>
-        <button data-event="like"><img src="img/studio-likes.webp" alt="">Liken</button>
-        <button data-event="follow"><img src="img/studio-follows.webp" alt="">Folgen</button>
-      </div>
-      <a class="app-link" href="img/app-dashboard.png">Dashboard ansehen <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      <h2>Lauf los. Dein Chat <em>wirft.</em></h2>
+      <p>Spiel eine kurze Runde SantaRun, direkt hier im Browser. Weich den Schneebällen aus und bleib 5 Sekunden im Ziel.</p>
     </div>
-    <div class="preview" aria-label="Interaktive Vorschau">
-      <div class="wheel" aria-hidden="true">
-        <div class="disc"></div>
-        <img src="img/logo-mark.png" alt="">
+    <div class="arena">
+      <div class="spielfeld">
+        <canvas tabindex="-1" aria-label="SantaRun Demo. Pfeiltasten wechseln die Spur, die Leertaste springt."></canvas>
+        <img class="poster" src="img/demo.webp" alt="" loading="lazy" decoding="async">
+        <div class="anzeige" aria-hidden="true">
+          <p class="meter">0/80 M</p>
+          <p class="hinweis"><span class="tasten"><kbd>←</kbd><kbd>→</kbd> ausweichen <kbd>Leertaste</kbd> springen</span><span class="tippen">Links oder rechts tippen, Mitte springt</span></p>
+          <p class="sprung" hidden></p>
+          <p class="zielname" hidden>TikOne<span>.io</span></p>
+          <p class="zielzeit" hidden></p>
+          <div class="kommentare"></div>
+        </div>
+        <div class="auftakt">
+          <div role="status"><h3 hidden></h3><p hidden></p></div>
+          <button class="btn primary"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4v16l13-8Z"/></svg><span>Jetzt spielen</span></button>
+          <a href="#preise" hidden>Alle Spiele gibt es mit Pro</a>
+        </div>
+        <button class="laut round" aria-label="Ton einschalten"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="wellen" d="m17 9 5 6m0-6-5 6"/></svg></button>
       </div>
-      <div class="result">
-        <div class="alert" role="status"><img src="img/gifts/rose.png" alt=""><span>Eine Rose dreht das Rad</span></div>
-        <div class="goal">Likes <output>70 / 100</output><div><i></i></div></div>
+      <div class="geschenke" role="group" aria-label="Geschenk schicken">
+        <button data-geschenk="rose"><img src="img/gifts/rose.png" alt=""><span><b>Rose</b> Schneeball</span></button>
+        <button data-geschenk="galaxie"><img src="img/gifts/galaxie.webp" alt=""><span><b>Galaxie</b> Lawine</span></button>
+        <button data-geschenk="donut"><img src="img/gifts/donut.webp" alt=""><span><b>Donut</b> Santa hilft</span></button>
+        <button data-geschenk="konfetti"><img src="img/gifts/konfetti.webp" alt=""><span><b>Konfetti</b> Kanone</span></button>
       </div>
     </div>
+    <p class="lab-note">Du bist auch der Chat und kannst dir jederzeit selbst ein Geschenk schicken. In TikOne bestimmst du, was es auslöst. <a href="img/app-dashboard.png">Dashboard ansehen</a></p>
   </section>
   <section id="preise" class="wrap offer block">
     <div class="deal">
