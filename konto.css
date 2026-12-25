@@ -69,6 +69,7 @@
 .plan dt { color: #3a5466 }
 .plan dd { margin: 0; font-weight: 650 }
 .plan .btn { margin-top: auto; min-height: 56px; font-size: 16px }
+.preishinweis b { color: white }
 .preishinweis { margin-top: 20px; font-size: 14px }
 .dabei { margin-top: clamp(38px, 4.4vw, 60px) }
 .dabei ul { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none }
