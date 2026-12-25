@@ -139,6 +139,7 @@
 .textknopf:hover { color: var(--accent) }
 .textknopf:disabled { color: var(--muted); text-decoration: none; cursor: default; font-variant-numeric: tabular-nums }
 .reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px }
+.knopfreihe { margin-top: 26px }
 
 /* Während eine Anfrage läuft */
 form[aria-busy=true] button[type=submit], button[aria-busy=true] { cursor: progress; pointer-events: none }

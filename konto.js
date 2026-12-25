@@ -45,7 +45,7 @@ async function frage(weg, daten) {
   if (sitzung) kopf.Authorization = 'Bearer ' + sitzung;
   let r, antwort;
   try {
-    r = await fetch(DIENST + weg, { method: daten ? 'POST' : 'GET', headers: kopf, body: daten && JSON.stringify(daten), cache: 'no-store', signal: AbortSignal.timeout(30000) });
+    r = await fetch(DIENST + weg, { method: daten ? 'POST' : 'GET', headers: kopf, body: daten && JSON.stringify(daten), cache: 'no-store', signal: AbortSignal.timeout?.(30000) });
   } catch { throw new Fehler('Keine Verbindung. Prüfe dein Internet und versuch es noch einmal.', 'netz'); }
   try { antwort = await r.json(); } catch { antwort = null; }
   if (r.ok && antwort) return antwort;
@@ -109,6 +109,7 @@ function zeigeFehler(form, fehler, umbenannt = {}) {
   }
   if (erstes) { erstes.focus(); if (/^(text|tel)$/.test(erstes.type)) erstes.select(); } else $('.meldung', form)?.scrollIntoView({ block: 'nearest' });
 }
+const absenden = (form) => (form.requestSubmit ? form.requestSubmit() : $('button[type=submit]', form).click()); // ältere Handys kennen requestSubmit nicht
 /** Verbindet ein Formular: doppeltes Absenden verhindern, Fehler ans Feld schreiben. umbenannt: Kennung vom Dienst → Feldname */
 function formular(form, tun, umbenannt) {
   form.addEventListener('input', (e) => { if (e.target.id) entwarnen(e.target); });
@@ -233,7 +234,7 @@ function anmeldung(rahmen, fertig) {
       const ziffern = feld.value.replace(/\D/g, '').slice(0, 6);
       if (feld.value !== ziffern) feld.value = ziffern;
       if (ziffern.length < 6) return;
-      if (feld.form === form('code')) feld.form.requestSubmit(); else $('input[name=passwort]', feld.form).focus();
+      if (feld.form === form('code')) absenden(feld.form); else $('input[name=passwort]', feld.form).focus();
     });
   }
   const codeFehlt = (code) => /^\d{6}$/.test(code) ? '' : 'Der Code hat 6 Ziffern.';
@@ -367,7 +368,7 @@ function seitePro() {
     if (l.code && !rabatt) { // kam mit der Adresse, zum Beispiel aus der App
       $('details.rabatt').open = vonSelbst = true;
       $('#rabatt').value = l.code;
-      rabattForm.requestSubmit();
+      absenden(rabattForm);
     }
   }
 
