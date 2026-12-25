@@ -382,6 +382,8 @@ function seitePro() {
     schreibe('heute', geld(heute));
     schreibe('abzug', rabatt ? `statt ${geld(plan.preis)}, mit deinem Rabattcode` : erster() ? `statt ${geld(plan.preis)}, mit Willkommensrabatt` : '');
     schreibe('danach', danach ? `${geld(danach)} ${plan.zeitraum}` : 'Auch 0\u00a0€, dein Rabatt gilt dauerhaft', bestellForm);
+    // Dauerhafter Rabatt mit Restpreis: Der Preis gehört zur Partnerschaft und kann mit ihr enden, teurer wird das Abo nie von selbst
+    $('[data-partner]').hidden = !(rabatt && danach && danach < plan.preis);
     schreibe('knopf', frei ? 'Kostenlos freischalten' : 'Zahlungspflichtig bestellen');
     schreibe('nachher', frei ? 'Danach bestätigst du noch kurz auf der Seite von Stripe. Eine Bezahlart brauchst du nicht.' : 'Danach bezahlst du auf der Seite von Stripe. Deine Zahlungsdaten sehen wir nicht.');
     rabattForm.hidden = !!rabatt;
