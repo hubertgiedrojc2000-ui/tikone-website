@@ -356,6 +356,8 @@ function seitePro() {
     const plan = PLAENE[l.abo];
     if (!konto || l.schritt) {
       preise($('[data-gewaehlt]'), plan);
+      $('[data-code-dabei]').hidden = !l.code;
+      schreibe('mitcode', l.code);
       teil('konto', 1);
       if (konto) { tor.zeige('angemeldet', { fokus: false }); schreibe('email', konto.email); } else tor.beginne(text);
       return zeigeTeil('konto', fokus);
