@@ -316,6 +316,7 @@ video.poster { object-fit: contain; background: var(--bg) }
 .billing .welcome { color: inherit; margin-bottom: 16px; text-align: left; line-height: 1.5; text-wrap: pretty }
 .billing small { color: #354e60; display: block; margin-top: 14px }
 .billing .btn { width: 100%; margin-top: 22px }
+.nur-app { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px }
 .rate { display: grid; align-items: center; grid-template-columns: 43% 1fr; gap: 4%; text-align: left; font-size: 15px; line-height: 1.45 }
 .rate + .rate { margin-top: 16px; padding-top: 16px; border-top: 1px solid #0a233528 }
 .rate strong { font-weight: 800; font-size: clamp(27px,3vw,42px); letter-spacing: -.055em; white-space: nowrap }

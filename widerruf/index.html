@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://tikone-konto.tikonesupport.workers.dev; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Vertrag widerrufen | TikOne</title>
+  <meta name="description" content="Widerrufe deine Bestellung von TikOne Pro innerhalb von 14 Tagen.">
+  <meta name="theme-color" content="#061322">
+  <link rel="icon" href="/img/logo-mark.png">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/konto.css?v=1">
+  <script type="module" src="/konto.js?v=1"></script>
+</head>
+<body class="innen" data-seite="widerruf">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-mark.png" alt="">TikOne</a>
+    <button class="toggle" aria-controls="menue" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+    <nav id="menue" aria-label="Hauptmenü">
+      <a href="/#spiele">Spiele</a><a href="/#funktionen">Demo</a><a href="/#preise">Preise</a><a href="/#faq">Fragen</a><a href="/konto/">Konto</a>
+    </nav>
+    <a href="/#agentur" class="btn small">Viral Sky <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p class="meldung">Dieses Formular braucht JavaScript. Du kannst auch per E-Mail widerrufen: tikonesupport@gmail.com</p></noscript>
+  <section data-teil="formular">
+    <div class="zwei breit">
+      <div>
+        <h1>Vertrag widerrufen</h1>
+        <p class="einleitung">Deine Bestellung kannst du innerhalb von 14 Tagen ohne Grund widerrufen. Du bekommst sofort eine Bestätigung per <span class="ganz">E-Mail</span>.</p>
+        <p class="einleitung">Möchtest du nur, dass sich dein Abo nicht verlängert? Dann <a href="/kuendigen/">kündige es</a>.</p>
+      </div>
+      <form class="karte" method="post" novalidate>
+        <div class="feld">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="name-fehler">
+          <p class="fehler" id="name-fehler" aria-live="polite"></p>
+        </div>
+        <div class="feld">
+          <label for="email">E-Mail deines Kontos</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="email-fehler">
+          <p class="fehler" id="email-fehler" aria-live="polite"></p>
+        </div>
+        <div class="feld">
+          <label for="vertrag">Vertrag</label>
+          <input id="vertrag" name="vertrag" type="text" value="TikOne Pro" maxlength="300" aria-describedby="vertrag-hinweis vertrag-fehler">
+          <p class="hinweis-feld" id="vertrag-hinweis">Wenn du magst, schreib den Tag deiner Bestellung oder die Bestellnummer dazu.</p>
+          <p class="fehler" id="vertrag-fehler" aria-live="polite"></p>
+        </div>
+        <p>Hiermit widerrufe ich den von mir abgeschlossenen Vertrag.</p>
+        <p class="meldung" role="alert"></p>
+        <button class="btn primary" type="submit"><span>Widerruf bestätigen</span></button>
+      </form>
+    </div>
+    <section id="belehrung" aria-label="Widerrufsbelehrung">
+      <h1>Widerrufsbelehrung</h1>
+      <p>Diese Belehrung ist der gesetzliche Mustertext, deshalb steht hier „Sie“. Das Widerrufsrecht gilt für Verbraucher.</p>
+      <!-- belehrung:anfang (derselbe Text steht in agb.html, tools/konto-seiten-test.cjs vergleicht beide) -->
+  <h2>Widerrufsrecht</h2>
+  <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+  <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
+  <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Hubert Giedrojc, Karl-Marx-Straße 23, 06577 An der Schmücke, Telefon: 0179 4277523, E-Mail: tikonesupport@gmail.com) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+  <p>Sie können Ihr Widerrufsrecht auch online unter <a href="https://tikone.io/widerruf/">https://tikone.io/widerruf/</a> ausüben. Wenn Sie diese Online-Funktion nutzen, übermitteln wir Ihnen auf einem dauerhaften Datenträger (z. B. durch eine E-Mail) unverzüglich eine Eingangsbestätigung mit Informationen zum Inhalt der Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs.</p>
+  <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+  <h2>Folgen des Widerrufs</h2>
+  <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+  <p>Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.</p>
+      <!-- belehrung:ende -->
+      <p>Das Musterformular findest du am Ende der <a href="/agb.html#widerruf">AGB</a>.</p>
+    </section>
+  </section>
+
+  <section class="schmal-text" data-teil="fertig" hidden>
+    <div class="zeichen" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.6 4.6L19 7.5"/></svg></div>
+    <h1>Dein Widerruf ist angekommen</h1>
+    <p class="einleitung">Wir haben dir eine Bestätigung per E-Mail geschickt, prüfen deinen Widerruf und melden uns bei dir.</p>
+    <dl class="angaben"></dl>
+    <div class="reihe"><button type="button" class="btn" data-datei>Als Datei speichern</button><a class="textknopf" href="/">Zur Startseite</a></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="logo" href="/"><img src="/img/logo-mark.png" alt="">TikOne</a>
+  <a href="/#partner">Partner werden</a><a href="mailto:tikonesupport@gmail.com">Kontakt</a>
+  <a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a>
+  <a href="/kuendigen/">Verträge hier kündigen</a><a href="/widerruf/">Vertrag widerrufen</a>
+  <p>© <span id="year">2026</span> TikOne ist ein unabhängiges Produkt und steht in keiner Verbindung zu TikTok oder ByteDance Ltd.</p>
+</div></footer>
+</body>
+</html>

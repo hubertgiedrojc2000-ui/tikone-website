@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://tikone-konto.tikonesupport.workers.dev; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Dein Konto | TikOne</title>
+  <meta name="description" content="Verwalte dein TikOne Pro Abo, deine Rechnungen und deine PCs.">
+  <meta name="theme-color" content="#061322">
+  <link rel="icon" href="/img/logo-mark.png">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/konto.css?v=1">
+  <script type="module" src="/konto.js?v=1"></script>
+</head>
+<body class="innen" data-seite="konto">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-mark.png" alt="">TikOne</a>
+    <button class="toggle" aria-controls="menue" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+    <nav id="menue" aria-label="Hauptmenü">
+      <a href="/#spiele">Spiele</a><a href="/#funktionen">Demo</a><a href="/#preise">Preise</a><a href="/#faq">Fragen</a><a href="/konto/" aria-current="page">Konto</a>
+    </nav>
+    <a href="/#agentur" class="btn small">Viral Sky <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="laden" data-teil="laden">Einen Moment</p>
+  <noscript><p class="meldung">Für dein Konto muss JavaScript in deinem Browser eingeschaltet sein.</p></noscript>
+
+  <section class="zwei" data-teil="anmelden" hidden>
+    <div>
+      <h1>Dein TikOne Konto</h1>
+      <p class="einleitung">Hier siehst du dein Abo und deine Rechnungen und entscheidest, auf welchen PCs die Spiele laufen.</p>
+    </div>
+    <div class="karte" data-anmeldung="anmelden">
+      <form data-ansicht="anmelden" method="post" novalidate hidden>
+        <header>
+          <h2>Anmelden</h2>
+          <p>Noch kein Konto? Das legst du an, wenn du dir <a href="/pro/">TikOne Pro holst</a>.</p>
+        </header>
+        <div class="feld">
+          <label for="an-email">E-Mail</label>
+          <input id="an-email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="an-email-fehler">
+          <p class="fehler" id="an-email-fehler" aria-live="polite"></p>
+        </div>
+        <div class="feld">
+          <label for="an-passwort">Passwort</label>
+          <div class="mit-knopf">
+            <input id="an-passwort" name="passwort" type="password" autocomplete="current-password" aria-describedby="an-passwort-fehler">
+            <button type="button" data-zeigen="an-passwort" aria-label="Passwort zeigen">Zeigen</button>
+          </div>
+          <p class="fehler" id="an-passwort-fehler" aria-live="polite"></p>
+        </div>
+        <p class="meldung" role="alert"></p>
+        <button class="btn primary" type="submit"><span>Anmelden</span></button>
+        <p><button type="button" class="textknopf" data-wechsel="vergessen">Passwort vergessen?</button></p>
+      </form>
+
+      <form data-ansicht="vergessen" method="post" novalidate hidden>
+        <header>
+          <h2>Passwort vergessen</h2>
+          <p>Wir schicken dir einen Code. Damit legst du ein neues Passwort fest.</p>
+        </header>
+        <div class="feld">
+          <label for="weg-email">E-Mail</label>
+          <input id="weg-email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="weg-email-fehler">
+          <p class="fehler" id="weg-email-fehler" aria-live="polite"></p>
+        </div>
+        <p class="meldung" role="alert"></p>
+        <button class="btn primary" type="submit"><span>Code anfordern</span></button>
+        <p><button type="button" class="textknopf" data-wechsel="anmelden">Zurück zur Anmeldung</button></p>
+      </form>
+
+      <form data-ansicht="passwort" method="post" novalidate hidden>
+        <header>
+          <h2>Neues Passwort</h2>
+          <p id="pw-text">Gibt es ein Konto mit <b data-wert="email"></b>, haben wir dir einen 6 stelligen Code geschickt.</p>
+        </header>
+        <input name="email" type="email" autocomplete="username" readonly hidden>
+        <div class="feld">
+          <label for="pw-code">Code aus der E-Mail</label>
+          <div class="ziffern"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><input id="pw-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="pw-text pw-code-fehler"></div>
+          <p class="fehler" id="pw-code-fehler" aria-live="polite"></p>
+        </div>
+        <div class="feld">
+          <label for="pw-passwort">Neues Passwort</label>
+          <div class="mit-knopf">
+            <input id="pw-passwort" name="passwort" type="password" autocomplete="new-password" aria-describedby="pw-passwort-hinweis pw-passwort-fehler">
+            <button type="button" data-zeigen="pw-passwort" aria-label="Passwort zeigen">Zeigen</button>
+          </div>
+          <p class="hinweis-feld" id="pw-passwort-hinweis">Mindestens 10 Zeichen.</p>
+          <p class="fehler" id="pw-passwort-fehler" aria-live="polite"></p>
+        </div>
+        <p class="meldung" role="alert"></p>
+        <button class="btn primary" type="submit"><span>Passwort speichern</span></button>
+        <div class="reihe">
+          <button type="button" class="textknopf" data-nochmal>Code noch einmal senden</button>
+          <button type="button" class="textknopf" data-wechsel="vergessen">Adresse ändern</button>
+        </div>
+        <p class="klein">Nichts angekommen? Schau auch im Spam Ordner nach.</p>
+      </form>
+    </div>
+  </section>
+
+  <section data-teil="konto" hidden>
+    <div class="konto-kopf">
+      <div><h1>Dein Konto</h1><p data-wert="email"></p></div>
+      <button type="button" class="btn small" data-abmelden>Abmelden</button>
+    </div>
+    <section class="mint abo" aria-label="Dein Abo">
+      <div>
+        <h2>TikOne Pro <span class="stand" data-wert="stand"></span></h2>
+        <p class="plan-name" data-wert="plan"></p>
+        <p class="plan-text" data-wert="plan-text"></p>
+      </div>
+      <div class="knoepfe">
+        <a class="btn primary" href="/pro/" data-holen>Pro holen</a>
+        <button type="button" class="btn primary" data-fortsetzen><span>Kündigung zurücknehmen</span></button>
+        <button type="button" class="btn" data-portal><span>Abo verwalten</span></button>
+      </div>
+      <p class="meldung" role="alert"></p>
+    </section>
+    <p class="abo-hinweis">Unter „Abo verwalten“ öffnet sich die Seite von Stripe. Dort änderst du deine Bezahlart, siehst deine Rechnungen und kannst kündigen. Kündigen geht auch über <a href="/kuendigen/">Verträge hier kündigen</a>.</p>
+    <div class="konto-raster">
+      <section class="karte" data-pcs>
+        <h2>Deine PCs</h2>
+        <p>Pro läuft auf bis zu 2 PCs gleichzeitig. Meldest du dich an einem dritten an, wird der abgemeldet, der am längsten nicht da war.</p>
+        <p data-keine-pcs hidden>Noch ist keiner angemeldet. Öffne TikOne, klick auf „Preise“ und melde dich dort mit diesem Konto an.</p>
+        <ul class="pcs"></ul>
+        <p class="meldung" role="alert"></p>
+      </section>
+      <section class="karte">
+        <h2>Passwort ändern</h2>
+        <p>Danach meldest du dich in TikOne neu an.</p>
+        <form data-form="passwort" method="post" novalidate>
+          <input name="email" type="email" autocomplete="username" readonly hidden>
+          <div class="feld">
+            <label for="alt">Jetziges Passwort</label>
+            <div class="mit-knopf"><input id="alt" name="alt" type="password" autocomplete="current-password" aria-describedby="alt-fehler"><button type="button" data-zeigen="alt" aria-label="Passwort zeigen">Zeigen</button></div>
+            <p class="fehler" id="alt-fehler" aria-live="polite"></p>
+          </div>
+          <div class="feld">
+            <label for="neu">Neues Passwort</label>
+            <div class="mit-knopf"><input id="neu" name="neu" type="password" autocomplete="new-password" aria-describedby="neu-hinweis neu-fehler"><button type="button" data-zeigen="neu" aria-label="Passwort zeigen">Zeigen</button></div>
+            <p class="hinweis-feld" id="neu-hinweis">Mindestens 10 Zeichen.</p>
+            <p class="fehler" id="neu-fehler" aria-live="polite"></p>
+          </div>
+          <p class="meldung" role="alert"></p>
+          <button class="btn" type="submit"><span>Passwort ändern</span></button>
+        </form>
+      </section>
+    </div>
+    <section class="loeschen">
+      <div>
+        <div><h2>Konto löschen</h2><p>Das geht, sobald dein Abo gekündigt ist. Die Spiele sind danach gleich gesperrt.</p></div>
+        <button type="button" class="btn small" data-loeschen aria-expanded="false" aria-controls="loeschen">Konto löschen</button>
+      </div>
+      <form id="loeschen" data-form="loeschen" method="post" novalidate hidden>
+        <div class="feld">
+          <label for="weg-passwort">Zur Sicherheit dein Passwort</label>
+          <div class="mit-knopf"><input id="weg-passwort" name="passwort" type="password" autocomplete="current-password" aria-describedby="weg-passwort-fehler"><button type="button" data-zeigen="weg-passwort" aria-label="Passwort zeigen">Zeigen</button></div>
+          <p class="fehler" id="weg-passwort-fehler" aria-live="polite"></p>
+        </div>
+        <p class="meldung" role="alert"></p>
+        <button class="btn" type="submit"><span>Endgültig löschen</span></button>
+      </form>
+    </section>
+  </section>
+
+  <section class="schmal-text" data-teil="stoerung" hidden>
+    <h1>Das hat nicht geklappt</h1>
+    <p class="einleitung" role="alert" data-wert="stoerung"></p>
+    <div class="reihe"><button type="button" class="btn" data-neu-laden>Noch einmal versuchen</button></div>
+  </section>
+  <template id="pc"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8m-4-4v4"/></svg><span><b></b><small></small></span><button type="button" class="textknopf">Abmelden</button></li></template>
+</main>
+<footer><div class="wrap">
+  <a class="logo" href="/"><img src="/img/logo-mark.png" alt="">TikOne</a>
+  <a href="/#partner">Partner werden</a><a href="mailto:tikonesupport@gmail.com">Kontakt</a>
+  <a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a>
+  <a href="/kuendigen/">Verträge hier kündigen</a><a href="/widerruf/">Vertrag widerrufen</a>
+  <p>© <span id="year">2026</span> TikOne ist ein unabhängiges Produkt und steht in keiner Verbindung zu TikTok oder ByteDance Ltd.</p>
+</div></footer>
+</body>
+</html>

@@ -204,10 +204,6 @@ function external(link, url) {
   link.rel = 'noopener';
 }
 document.querySelectorAll('[data-agency]').forEach(a => external(a, window.AGENCY_URL));
-if (window.DOWNLOAD_READY && window.PRO_TRIAL_URL) {
-  external($('[data-pro-trial]'), window.PRO_TRIAL_URL);
-  $('.download-note').hidden = true;
-}
 if (!window.DOWNLOAD_READY) document.querySelectorAll('[data-download]').forEach(a => {
   a.removeAttribute('href');
   a.setAttribute('aria-disabled', 'true');

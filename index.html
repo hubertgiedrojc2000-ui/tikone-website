@@ -13,13 +13,12 @@
   <link rel="icon" href="img/logo-mark.png">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/nordlicht.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <script>
     window.DOWNLOAD_READY = true;
     window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
-    window.PRO_TRIAL_URL = ''; // Während der Beta führt der Test zum Download.
   </script>
-  <script src="seite.js?v=23" defer></script>
+  <script src="seite.js?v=24" defer></script>
 </head>
 <body class="home">
 <header class="nav">
@@ -27,7 +26,7 @@
     <a class="logo" href="./"><img src="img/logo-mark.png" alt="">TikOne</a>
     <button class="toggle" aria-controls="menue" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
     <nav id="menue" aria-label="Hauptmenü">
-      <a href="#spiele">Spiele</a><a href="#funktionen">Demo</a><a href="#preise">Preise</a><a href="#faq">Fragen</a>
+      <a href="#spiele">Spiele</a><a href="#funktionen">Demo</a><a href="#preise">Preise</a><a href="#faq">Fragen</a><a href="konto/">Konto</a>
     </nav>
     <a href="#agentur" class="btn small">Viral Sky <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
   </div>
@@ -43,7 +42,7 @@
         <a class="btn primary" data-download href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe"><svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>TikOne herunterladen</a>
         <a class="demo-link" href="#funktionen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>Demo spielen</a>
       </div>
-      <p class="version"><b>App 3 Tage kostenlos testen</b> <span id="app-version">Version 0.1.49 Beta für Windows 10 und 11</span></p>
+      <p class="version"><b>App in der Beta kostenlos</b> <span id="app-version">Version 0.1.49 Beta für Windows 10 und 11</span></p>
     </div>
     <div id="spiele" class="gallery" role="region" aria-label="Spielevorschau" aria-roledescription="Karussell">
       <div class="stage">
@@ -95,16 +94,17 @@
     <div class="deal">
       <div class="benefits">
         <h2>TikOne Pro</h2>
-        <p>Teste die App 3 Tage kostenlos ohne Spiele. Nach der ersten erfolgreichen Zahlung schaltet TikOne alle Spiele automatisch frei.</p>
-        <p>Auch neue Spiele sind im Abo ohne Aufpreis dabei.</p>
+        <p>Alle Spiele in einem Abo. Jedes neue ist ohne Aufpreis dabei.</p>
+        <p>Alerts, Overlays und alles andere in der App nutzt du in der Beta kostenlos, auch ohne Konto.</p>
         <button class="inline-link" aria-expanded="false" aria-controls="katalog">Alle 13 Spiele ansehen <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="billing">
-        <p class="welcome">Mit <b>START</b> sparst du einmalig 5&nbsp;€ auf deine erste Rechnung.</p>
+        <p class="welcome">Auf deine erste Rechnung bekommst du automatisch 5&nbsp;€ Rabatt.</p>
         <div class="rate"><strong>3,99 €</strong><span>für den ersten Monat<br>danach 8,99&nbsp;€ pro Monat</span></div>
-        <div class="rate"><strong>18,99 €</strong><span>für die ersten 3 Monate<br>danach 23,99&nbsp;€ je Quartal</span></div>
-        <a class="btn primary" href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-pro-trial data-download>3 Tage kostenlos testen <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <small><span class="download-note">Download für Windows · </span>Alle Preise inkl. MwSt.</small>
+        <div class="rate"><strong>18,99 €</strong><span>für die ersten 3 Monate<br>danach 23,99&nbsp;€ alle 3 Monate</span></div>
+        <a class="btn primary" href="pro/">Pro holen <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="nur-app" href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe" data-download>Nur die App kostenlos laden</a>
+        <small>Endpreise. Nach §&nbsp;19 UStG wird keine Umsatzsteuer berechnet.</small>
       </div>
       <div id="katalog" class="catalog" hidden>
         <button data-clip="clips/prime.mp4" data-description="Liefere an Heiligabend Pakete durch eine verschneite Stadt. Dein Chat schickt neue, macht die Straßen glatt oder tritt den Wagen mit dem Riesenstiefel bis ins All."><img src="img/prime.webp" alt=""><b>TikOne Prime</b></button>
@@ -128,10 +128,11 @@
     <h2>Häufige Fragen</h2>
     <div>
       <details id="so-gehts"><summary>Wie starte ich?</summary><p>Installiere TikOne unter Windows und gib deinen öffentlichen TikTok Namen ein. Du brauchst kein Passwort. Mit „Test“ kannst du vor deinem ersten LIVE zum Beispiel Alerts und Overlays ausprobieren.</p></details>
-      <details><summary>Wann kann ich die Spiele nutzen?</summary><p>In den 3 kostenlosen Tagen testest du die App ohne Spiele. Sobald Polar deine erste Zahlung bestätigt, schaltet TikOne mit deiner Pro Lizenz alle Spiele automatisch frei. Das gilt für beide Laufzeiten und auch für neue Spiele.</p></details>
-      <details><summary>Wie bekomme ich den Willkommensrabatt?</summary><p>Wenn du dein Abo in der App auswählst, ist START schon eingetragen, sofern du keinen anderen Code hinterlegt hast. Der Rabatt gilt einmal pro Kunde für das Monatsabo oder das Quartalsabo. Ohne Rabatt zahlst du 8,99&nbsp;€ pro Monat oder 23,99&nbsp;€ alle 3 Monate.</p></details>
+      <details><summary>Wie bekomme ich die Spiele?</summary><p>Die Spiele gehören zu Pro. <a href="pro/">Wähl ein Abo</a>, leg dein Konto an und bezahl. Danach öffnest du TikOne, klickst auf „Preise“ und meldest dich mit demselben Konto an. Dann sind alle Spiele offen, auf bis zu 2 PCs gleichzeitig.</p></details>
+      <details><summary>Wie bekomme ich den Willkommensrabatt?</summary><p>Automatisch. Bei deiner ersten Bestellung ziehen wir 5&nbsp;€ ab, egal ob du monatlich oder alle 3 Monate bezahlst. Danach kostet Pro 8,99&nbsp;€ pro Monat oder 23,99&nbsp;€ alle 3 Monate. Hast du einen eigenen Rabattcode, gibst du ihn vor dem Bestellen ein, er gilt dann anstelle des Willkommensrabatts.</p></details>
+      <details><summary>Wie kann ich bezahlen?</summary><p>Mit Karte, PayPal, Klarna, Apple Pay oder Google Pay. Du bezahlst auf der Seite von Stripe, deine Zahlungsdaten sehen wir nicht.</p></details>
       <details><summary>Was kann ich im Stream zeigen?</summary><p>Gestalte Alerts, Ranglisten und Timer für OBS, TikTok LIVE Studio, Streamlabs oder Meld. Lass deinen Chat von natürlichen Stimmen vorlesen, Beleidigungen schneidet TikOne automatisch heraus, oder nimm Songwünsche für Spotify an.</p></details>
-      <details><summary>Wann kann ich kündigen?</summary><p>Du kannst jederzeit kündigen. In den ersten drei Tagen zahlst du nichts. Danach läuft dein Abo bis zum Ende des bezahlten Zeitraums. Melde dich dafür mit der Mailadresse an, mit der du gekauft hast. <a href="https://polar.sh/tikone/portal" target="_blank" rel="noopener">Abo kündigen</a></p></details>
+      <details><summary>Wann kann ich kündigen?</summary><p>Bezahlst du monatlich, kündigst du jederzeit zum Ende des bezahlten Monats. Bezahlst du alle 3 Monate, geht es zum Ende der ersten 3 Monate, danach jederzeit mit einer Frist von einem Monat. Zu viel Bezahltes erstatten wir. Kündigen kannst du <a href="konto/">in deinem Konto</a> oder <a href="kuendigen/">ohne Anmeldung</a>.</p></details>
       <details><summary>Was bietet mir Viral Sky?</summary><p>Dein LIVE Manager hilft dir bei Technik und Reichweite. Pro ist kostenlos, solange du bei der Agentur bist. <a data-agency href="#agentur">Einladung öffnen</a></p></details>
       <details id="partner"><summary>Wie wird meine Agentur Partner?</summary>
         <p>Beantrage einen Rabattcode für deine Creator. Deine Agentur erhält keine Provision.</p>
@@ -151,16 +152,16 @@
 <footer><div class="wrap">
   <a class="logo" href="./"><img src="img/logo-mark.png" alt="">TikOne</a>
   <a href="#partner">Partner werden</a><a href="mailto:tikonesupport@gmail.com">Kontakt</a>
-  <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
-  <a href="https://polar.sh/tikone/portal" target="_blank" rel="noopener">Verträge hier kündigen</a>
+  <a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a>
+  <a href="kuendigen/">Verträge hier kündigen</a><a href="widerruf/">Vertrag widerrufen</a>
   <p>© <span id="year">2026</span> TikOne ist ein unabhängiges Produkt und steht in keiner Verbindung zu TikTok oder ByteDance Ltd.</p>
 </div></footer>
 <dialog aria-labelledby="spielname">
   <button class="close round" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   <video muted playsinline loop controls preload="none" aria-labelledby="spielname"></video>
   <img alt="" hidden>
-  <div><h2 id="spielname"></h2><p></p><small>Nach der ersten Zahlung sind alle Spiele in Pro enthalten.</small>
-    <a class="btn primary" data-download href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe">TikOne herunterladen</a>
+  <div><h2 id="spielname"></h2><p></p><small>Alle Spiele sind in Pro enthalten, für 3,99&nbsp;€ im ersten Monat.</small>
+    <a class="btn primary" href="pro/">Pro holen</a>
   </div>
 </dialog>
 </body>

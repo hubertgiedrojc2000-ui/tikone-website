@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://tikone-konto.tikonesupport.workers.dev; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Abo kündigen | TikOne</title>
+  <meta name="description" content="Kündige dein TikOne Pro Abo, auch ohne Anmeldung.">
+  <meta name="theme-color" content="#061322">
+  <link rel="icon" href="/img/logo-mark.png">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/konto.css?v=1">
+  <script type="module" src="/konto.js?v=1"></script>
+</head>
+<body class="innen" data-seite="kuendigen">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-mark.png" alt="">TikOne</a>
+    <button class="toggle" aria-controls="menue" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+    <nav id="menue" aria-label="Hauptmenü">
+      <a href="/#spiele">Spiele</a><a href="/#funktionen">Demo</a><a href="/#preise">Preise</a><a href="/#faq">Fragen</a><a href="/konto/">Konto</a>
+    </nav>
+    <a href="/#agentur" class="btn small">Viral Sky <svg viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p class="meldung">Dieses Formular braucht JavaScript. Du kannst auch per E-Mail kündigen: tikonesupport@gmail.com</p></noscript>
+  <section class="zwei breit" data-teil="formular">
+    <div>
+      <h1>Abo kündigen</h1>
+      <p class="einleitung">Dafür musst du dich nicht anmelden. Du bekommst sofort eine Bestätigung per <span class="ganz">E-Mail</span> und spielst weiter, bis dein Abo endet.</p>
+      <dl class="angaben">
+        <div><dt>Monatlich</dt><dd>endet mit dem bezahlten Monat</dd></div>
+        <div><dt>Alle 3 Monate</dt><dd>endet mit den ersten 3 Monaten, danach einen Monat nach deiner Kündigung. Zu viel Bezahltes erstatten wir.</dd></div>
+      </dl>
+    </div>
+    <form class="karte" method="post" novalidate>
+      <div class="feld">
+        <label for="email">E-Mail deines Kontos</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="email-fehler">
+        <p class="fehler" id="email-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld">
+        <label for="name">Name <span class="freiwillig">(freiwillig)</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100">
+      </div>
+      <div class="feld">
+        <label for="vertrag">Vertrag</label>
+        <input id="vertrag" name="vertrag" type="text" value="TikOne Pro" readonly>
+      </div>
+      <fieldset class="feld">
+        <legend>Art der Kündigung</legend>
+        <div class="auswahl">
+          <label class="wahl"><input name="art" type="radio" value="ordentlich" checked><span>Ordentlich, ohne Grund</span></label>
+          <label class="wahl"><input name="art" type="radio" value="fristlos"><span>Fristlos, aus einem wichtigen Grund</span></label>
+        </div>
+      </fieldset>
+      <div class="feld" data-grund hidden>
+        <label for="grund">Dein Grund</label>
+        <textarea id="grund" name="grund" maxlength="2000" rows="4" aria-describedby="grund-fehler"></textarea>
+        <p class="fehler" id="grund-fehler" aria-live="polite"></p>
+      </div>
+      <fieldset class="feld" data-wann>
+        <legend>Wann soll dein Abo enden?</legend>
+        <div class="auswahl">
+          <label class="wahl"><input name="wann" type="radio" value="naechstmoeglich" checked><span>So früh wie möglich</span></label>
+          <label class="wahl"><input name="wann" type="radio" value="datum"><span>Später, an einem bestimmten Tag</span></label>
+        </div>
+      </fieldset>
+      <div class="feld" data-zum hidden>
+        <label for="zum">Tag</label>
+        <input id="zum" name="zum" type="date" aria-describedby="zum-fehler">
+        <p class="fehler" id="zum-fehler" aria-live="polite"></p>
+      </div>
+      <p class="meldung" role="alert"></p>
+      <button class="btn primary" type="submit"><span>jetzt kündigen</span></button>
+    </form>
+  </section>
+
+  <section class="schmal-text" data-teil="fertig" hidden>
+    <div class="zeichen" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.6 4.6L19 7.5"/></svg></div>
+    <h1>Deine Kündigung ist angekommen</h1>
+    <p class="einleitung">Wir haben dir eine Bestätigung per E-Mail geschickt. Darin steht auch, wann dein Abo endet.</p>
+    <dl class="angaben"></dl>
+    <div class="reihe"><button type="button" class="btn" data-datei>Als Datei speichern</button><a class="textknopf" href="/">Zur Startseite</a></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="logo" href="/"><img src="/img/logo-mark.png" alt="">TikOne</a>
+  <a href="/#partner">Partner werden</a><a href="mailto:tikonesupport@gmail.com">Kontakt</a>
+  <a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a>
+  <a href="/kuendigen/">Verträge hier kündigen</a><a href="/widerruf/">Vertrag widerrufen</a>
+  <p>© <span id="year">2026</span> TikOne ist ein unabhängiges Produkt und steht in keiner Verbindung zu TikTok oder ByteDance Ltd.</p>
+</div></footer>
+</body>
+</html>
