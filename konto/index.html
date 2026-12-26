@@ -12,7 +12,7 @@
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css?v=25">
   <link rel="stylesheet" href="/konto.css?v=1">
-  <script type="module" src="/konto.js?v=3"></script>
+  <script type="module" src="/konto.js?v=4"></script>
 </head>
 <body class="innen" data-seite="konto">
 <header class="nav">
@@ -118,11 +118,11 @@
       <div class="knoepfe">
         <a class="btn primary" href="/pro/" data-holen>Pro holen</a>
         <button type="button" class="btn primary" data-fortsetzen><span>Kündigung zurücknehmen</span></button>
-        <button type="button" class="btn" data-portal><span>Abo verwalten</span></button>
+        <button type="button" class="btn" data-portal><span>Zahlungen und Rechnungen</span></button>
       </div>
       <p class="meldung" role="alert"></p>
     </section>
-    <p class="abo-hinweis">Unter „Abo verwalten“ öffnet sich die Seite von Stripe. Dort änderst du deine Bezahlart, siehst deine Rechnungen und kannst kündigen. Kündigen geht auch über <a href="/kuendigen/">Verträge hier kündigen</a>.</p>
+    <p class="abo-hinweis">Bei Stripe kannst du deine Bezahlart ändern und deine Rechnungen ansehen. Für die Kündigung nutze unser Formular <a href="/kuendigen/">Verträge hier kündigen</a>.</p>
     <div class="konto-raster">
       <section class="karte" data-pcs>
         <h2>Deine PCs</h2>
@@ -154,7 +154,7 @@
     </div>
     <section class="loeschen">
       <div>
-        <div><h2>Konto löschen</h2><p>Das geht, sobald dein Abo gekündigt ist. Die Spiele sind danach gleich gesperrt.</p></div>
+        <div><h2>Konto löschen</h2><p>Das geht, sobald sich dein Abo nicht mehr verlängert. Die Spiele sind danach gleich gesperrt.</p></div>
         <button type="button" class="btn small" data-loeschen aria-expanded="false" aria-controls="loeschen">Konto löschen</button>
       </div>
       <form id="loeschen" data-form="loeschen" method="post" novalidate hidden>

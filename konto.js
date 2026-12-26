@@ -40,7 +40,7 @@ class Fehler extends Error {
   constructor(text, art = '', felder = null) { super(text); Object.assign(this, { art, felder }); }
 }
 async function frage(weg, daten) {
-  const kopf = {};
+  const kopf = {}, angemeldet = sitzung;
   if (daten) kopf['Content-Type'] = 'application/json';
   if (sitzung) kopf.Authorization = 'Bearer ' + sitzung;
   let r, antwort;
@@ -49,7 +49,7 @@ async function frage(weg, daten) {
   } catch { throw new Fehler('Keine Verbindung. Prüfe dein Internet und versuch es noch einmal.', 'netz'); }
   try { antwort = await r.json(); } catch { antwort = null; }
   if (r.ok && antwort) return antwort;
-  if (antwort?.art === 'sitzung') setzeSitzung(null);
+  if (antwort?.art === 'sitzung' && sitzung === angemeldet) setzeSitzung(null);
   throw new Fehler(antwort?.fehler || 'Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal.', antwort?.art || 'server');
 }
 async function ableiten(email, passwort) {
@@ -112,19 +112,23 @@ function zeigeFehler(form, fehler, umbenannt = {}) {
 const absenden = (form) => (form.requestSubmit ? form.requestSubmit() : $('button[type=submit]', form).click()); // ältere Handys kennen requestSubmit nicht
 /** Verbindet ein Formular: doppeltes Absenden verhindern, Fehler ans Feld schreiben. umbenannt: Kennung vom Dienst → Feldname */
 function formular(form, tun, umbenannt) {
+  const knopf = $('button[type=submit]', form);
+  let lauf = 0;
+  const freigeben = () => { lauf++; form.removeAttribute('aria-busy'); knopf.removeAttribute('aria-busy'); };
   form.addEventListener('input', (e) => { if (e.target.id) entwarnen(e.target); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.hasAttribute('aria-busy')) return;
-    const knopf = $('button[type=submit]', form);
+    const meiner = ++lauf;
     for (const feld of form.elements) if (feld.id) entwarnen(feld);
     for (const zeigen of $$('[data-zeigen]', form)) passwortZeigen(zeigen, false); // sonst bietet der Browser das Speichern nicht an
     melde(form, '');
     form.setAttribute('aria-busy', 'true'); knopf.setAttribute('aria-busy', 'true');
     try {
       await tun(Object.fromEntries([...form.elements].filter((f) => f.name).map((f) => [f.name, f.type === 'checkbox' ? f.checked : f.type === 'radio' ? form.elements[f.name].value : f.value])));
-    } catch (fehler) { zeigeFehler(form, fehler, umbenannt); } finally { form.removeAttribute('aria-busy'); knopf.removeAttribute('aria-busy'); }
+    } catch (fehler) { if (meiner === lauf) zeigeFehler(form, fehler, umbenannt); } finally { if (meiner === lauf) freigeben(); }
   });
+  return freigeben;
 }
 /** Einzelner Knopf mit Anfrage. Fehler landen in der Meldung von ort. */
 function knopf(k, ort, tun) {
@@ -334,20 +338,26 @@ function seitePro() {
   /** Zeigt den Schritt, der zur Adresse passt. Zurück und Vor im Browser gehen damit auch. */
   async function zeigen(fokus) {
     const l = lage(), meiner = ++lauf, text = hinweis;
+    // Beim Tarifwechsel darf die alte Prüfung weder die neue blockieren noch deren Ergebnis ersetzen.
+    rabattFreigeben();
     hinweis = '';
     if (l.fertig) return loslegen(l.s, meiner);
     if (sitzung && !konto) {
       teil('laden');
-      try { ({ konto } = await frage('/konto')); } catch (e) {
+      try {
+        const geladen = await frage('/konto');
+        if (meiner !== lauf) return;
+        konto = geladen.konto;
+      } catch (e) {
         if (meiner !== lauf) return;
         if (e.art !== 'sitzung' && l.abo) { schreibe('stoerung', e.message); return teil('stoerung', undefined, true); }
       }
-      if (meiner !== lauf) return;
     }
     for (const e of $$('[data-nur=erstkauf]')) e.hidden = !erster();
     for (const [name, plan] of Object.entries(PLAENE)) preise($(`[data-plan=${name}]`), plan);
     if (konto?.abo && konto.abo.status !== 'beendet') {
-      schreibe('laeuft', konto.abo.status === 'offen' ? 'Nur die letzte Zahlung hat nicht geklappt. Prüfe bitte in deinem Konto deine Bezahlart.'
+      schreibe('abo-titel', konto.abo.status === 'offen' ? 'Deine Bestellung bei TikOne' : 'Du hast TikOne Pro schon');
+      schreibe('laeuft', konto.abo.status === 'offen' ? 'Deine Zahlung ist noch offen. Du kannst den Stand in deinem Konto prüfen.'
         : konto.abo.gekuendigt ? `Dein Abo läuft noch bis zum ${tag(konto.abo.bis)}. Möchtest du es behalten, nimmst du die Kündigung in deinem Konto zurück.`
           : 'Alle Spiele sind offen. Melde dich in TikOne unter „Preise“ mit deinem Konto an, dann geht es los.');
       return teil('laeuft', undefined, fokus);
@@ -393,13 +403,18 @@ function seitePro() {
     $('[data-statt-willkommen]').hidden = !erster();
     if (rabatt) { schreibe('code', rabatt.code); schreibe('rabatt', rabatt.text); }
   }
-  formular(rabattForm, async (w) => {
-    const code = w.code.trim().toUpperCase(), { abo } = lage();
+  const rabattFreigeben = formular(rabattForm, async (w) => {
+    const code = w.code.trim().toUpperCase(), { abo } = lage(), meiner = lauf, automatisch = vonSelbst;
+    vonSelbst = false;
+    const aktuell = () => meiner === lauf && code === $('#rabatt').value.trim().toUpperCase();
     melde(bestellForm, '');
     pruefe({ code: code ? '' : 'Gib bitte deinen Code ein.' });
     try {
-      rabatt = { code, abo, ...await frage('/kauf/code', { code, abo }) };
+      const angebot = await frage('/kauf/code', { code, abo });
+      if (!aktuell()) return;
+      rabatt = { code, abo, ...angebot };
     } catch (e) {
+      if (!aktuell()) return;
       if (e.art === 'sitzung') return raus(e);
       if (e.art !== 'code') throw new Fehler('', '', { code: e.message });
       if (lage().code) merkeCode('');
@@ -407,8 +422,7 @@ function seitePro() {
     }
     merkeCode(code);
     bestellung();
-    if (!vonSelbst) $('[data-code-weg]').focus({ preventScroll: true });
-    vonSelbst = false;
+    if (!automatisch) $('[data-code-weg]').focus({ preventScroll: true });
   });
   $('[data-code-weg]').onclick = () => {
     rabatt = null;
@@ -418,13 +432,15 @@ function seitePro() {
     $('#rabatt').focus();
   };
   formular(bestellForm, async (w) => {
+    const meiner = lauf;
     pruefe({ sofort: w.sofort ? '' : 'Setz bitte diesen Haken, damit wir TikOne Pro gleich freischalten dürfen.' });
     if (rabattForm.hasAttribute('aria-busy')) throw new Fehler('Dein Rabattcode wird noch geprüft. Einen Moment bitte.');
     if (!rabatt && $('#rabatt').value.trim()) throw new Fehler('Du hast einen Rabattcode eingetragen, aber noch nicht eingelöst. Löse ihn ein oder lösch ihn aus dem Feld.');
     try {
       const { url } = await frage('/kauf', { abo: lage().abo, code: rabatt?.code || '', agb: true, sofort: true });
-      await zuStripe(url);
+      if (meiner === lauf) await zuStripe(url);
     } catch (e) {
+      if (meiner !== lauf) return;
       if (e.art === 'sitzung') return raus(e);
       if (e.art === 'laeuft') { konto = null; return zeigen(true); }
       if (e.art === 'code') { rabatt = null; merkeCode(''); bestellung(); }
@@ -432,7 +448,7 @@ function seitePro() {
     }
   });
   /** Anmeldung abgelaufen: zurück zu Schritt 2, danach geht es an derselben Stelle weiter. */
-  function raus(e) { konto = null; hinweis = e.message; return zeigen(true); }
+  function raus(e) { konto = rabatt = null; bestellForm.reset(); hinweis = e.message; return zeigen(true); }
 
   // Schritt 4
   async function loslegen(s, meiner) {
@@ -452,12 +468,15 @@ function seitePro() {
     for (const ende = Date.now() + 60000; Date.now() < ende; await warte(3000)) {
       if (meiner !== lauf) return;
       try {
-        ({ konto } = await frage('/kauf/pruefen', { s }));
+        const stand = await frage('/kauf/pruefen', { s });
+        if (meiner !== lauf) return;
+        konto = stand.konto;
         if (!konto.pro) continue;
         schreibe('email', konto.email);
         ansicht('aktiv');
         return zeigeTeil('loslegen', true);
       } catch (e) {
+        if (meiner !== lauf) return;
         if (['netz', 'server', 'stripe'].includes(e.art)) continue;
         return ruhig(e.message, e.art !== 'sitzung');
       }
@@ -468,7 +487,7 @@ function seitePro() {
 
   for (const k of $$('[data-abmelden]')) knopf(k, null, async () => {
     await frage('/konto/abmelden', {}).catch(() => {});
-    setzeSitzung(null); konto = rabatt = null;
+    setzeSitzung(null); konto = rabatt = null; bestellForm.reset();
     return zeigen(true);
   });
   $('[data-neu-laden]').onclick = () => zeigen(true);
@@ -505,15 +524,15 @@ function seiteKonto() {
     $('.stand').dataset.art = art;
     $('.stand').hidden = !stand;
     schreibe('plan', a ? PLAENE[a.plan].name : 'Du hast noch kein Abo');
-    schreibe('plan-text', !a ? 'Mit Pro spielst du alle Spiele, auch jedes neue. Der erste Monat kostet 3,99\u00a0€.'
-      : a.status === 'offen' ? 'Die letzte Zahlung hat nicht geklappt. Prüfe bitte deine Bezahlart.'
+    schreibe('plan-text', !a ? `Mit Pro spielst du alle Spiele, auch jedes neue. Der erste Monat kostet ${geld(PLAENE.monat.preis - (k.erstkauf ? WILLKOMMEN : 0))}.`
+      : a.status === 'offen' ? (gekuendigt ? `Dein Abo endet am ${tag(a.bis)}. ` : '') + 'Deine Zahlung ist noch offen. Prüfe bitte deine Bezahlart, falls die Zahlung länger aussteht.'
         : !laeuft ? `Dein Abo ist am ${tag(a.bis)} ausgelaufen. Du kannst jederzeit neu bestellen.`
           : gekuendigt ? `Dein Abo endet am ${tag(a.bis)}. Bis dahin sind alle Spiele offen.` : `Dein Abo verlängert sich am ${tag(a.bis)}.`);
     $('[data-holen]').hidden = laeuft;
-    $('[data-fortsetzen]').hidden = !gekuendigt || a.status === 'offen';
+    $('[data-fortsetzen]').hidden = !gekuendigt;
     $('[data-portal]').hidden = !a;
     $('[data-portal]').classList.toggle('primary', !!a && a.status === 'offen');
-    $('[data-portal] span').textContent = laeuft ? 'Abo verwalten' : 'Rechnungen ansehen';
+    $('[data-portal] span').textContent = laeuft ? 'Zahlungen und Rechnungen' : 'Rechnungen ansehen';
     $('.abo-hinweis').hidden = !laeuft;
     pcs.replaceChildren(...k.pcs.map((pc) => {
       const zeile = $('#pc').content.firstElementChild.cloneNode(true), k2 = $('button', zeile);
@@ -573,8 +592,8 @@ function adresseVorbelegen(form) {
 }
 function seiteKuendigen() {
   const form = $('main form'), art = form.elements.art, wann = form.elements.wann;
-  const morgen = new Date(Date.now() + 86400000);
-  form.elements.zum.min = [morgen.getFullYear(), String(morgen.getMonth() + 1).padStart(2, '0'), String(morgen.getDate()).padStart(2, '0')].join('-');
+  const heute = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+  form.elements.zum.min = heute();
   const umschalten = () => {
     $('[data-grund]').hidden = art.value !== 'fristlos';
     $('[data-wann]').hidden = art.value === 'fristlos';
@@ -585,7 +604,10 @@ function seiteKuendigen() {
   adresseVorbelegen(form);
   formular(form, async (w) => {
     const email = sauber(w.email), name = w.name.trim(), fristlos = art.value === 'fristlos', grund = fristlos ? w.grund.trim() : '', zum = !fristlos && wann.value === 'datum' ? w.zum : '';
-    pruefe({ email: emailFehlt(email), grund: fristlos && !grund ? 'Schreib bitte kurz, warum du fristlos kündigst.' : '', zum: !fristlos && wann.value === 'datum' && !zum ? 'Wähl bitte einen Tag aus.' : '' });
+    form.elements.zum.min = heute();
+    const datumFehlt = !fristlos && wann.value === 'datum' && !zum;
+    pruefe({ email: emailFehlt(email), grund: fristlos && !grund ? 'Schreib bitte kurz, warum du fristlos kündigst.' : '',
+      zum: datumFehlt ? 'Wähl bitte einen Tag aus.' : zum && zum < form.elements.zum.min ? 'Dieser Tag liegt in der Vergangenheit. Wähl bitte heute oder einen späteren Tag.' : '' });
     const { eingang } = await frage('/kuendigen', { email, name, art: art.value, grund, zum });
     quittung($('[data-teil=fertig]'), [
       ['Vertrag', 'TikOne Pro'], ['E-Mail', email], ...(name ? [['Name', name]] : []),
