@@ -5,11 +5,6 @@
   --rot: #ffabb7;
   position: relative;
 }
-.innen::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 560px; opacity: .62;
-  background: linear-gradient(90deg, #061322e0, #06132240 60%, #061322a0), url("img/nordlicht.webp") 70% 0 / cover no-repeat;
-  mask-image: linear-gradient(#000, transparent);
-}
 .innen .nav { background: #04112959 }
 .innen nav a[aria-current] { color: white }
 .innen main { padding-block: clamp(26px, 3.2vw, 44px) clamp(64px, 7vw, 104px); min-height: 68vh }
@@ -48,7 +43,7 @@
 
 /* Flächen: Mint gehört zu TikOne Pro, wie im Preisbereich der Startseite. */
 .karte { background: #10253cf2; border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 3vw, 38px) }
-.mint { color: #071d32; background: linear-gradient(110deg, #b7f7ec, #edfaff 65%); border-radius: 24px; padding: clamp(22px, 3vw, 38px) }
+.mint { color: #071d32; background: linear-gradient(110deg, var(--angebot)); border-radius: 24px; padding: clamp(22px, 3vw, 38px) }
 .mint :is(p, small) { color: #2b4658 }
 .mint a:not(.btn) { color: #071d32 }
 .mint :focus-visible { outline-color: #0b4a72 }
@@ -59,7 +54,7 @@
 /* Schritt 1 */
 .plaene { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 34px }
 .plan { display: flex; flex-direction: column; border-radius: 28px }
-.plan + .plan { background: linear-gradient(250deg, #b7f7ec, #edfaff 65%) }
+.plan + .plan { background: linear-gradient(250deg, var(--angebot)) }
 .plan h2 { font-size: 24px }
 .summe { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 14px }
 .summe strong { color: #071d32; font-weight: 800; font-size: clamp(46px, 5vw, 66px); line-height: 1.1; letter-spacing: -.06em; white-space: nowrap }
@@ -198,7 +193,7 @@ form[aria-busy=true] button[type=submit], button[aria-busy=true] { cursor: progr
 /* Schritt 4 und kurze Hinweisseiten */
 .zeichen { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 20px; border-radius: 50%; color: #04211f; background: var(--accent) }
 .zeichen svg { width: 30px; height: 30px; stroke-width: 2.8 }
-.zeichen.warten { color: var(--accent); background: none; border: 3px solid #63efdd40; border-right-color: var(--accent); animation: drehen 1.4s linear infinite }
+.zeichen.warten { color: var(--accent); background: none; border: 3px solid #ffda9240; border-right-color: var(--accent); animation: drehen 1.4s linear infinite }
 .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px 7%; align-items: center }
 .start .btn { min-height: 56px; font-size: 16px; margin-top: 26px }
 .start .btn + .klein { margin-top: 16px }

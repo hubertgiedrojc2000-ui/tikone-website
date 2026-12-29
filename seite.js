@@ -92,7 +92,7 @@ function select(i) {
 function schedule() {
   clearTimeout(timer);
   const focused = gallery.querySelector(':focus-visible:not(.pause)');
-  const stopped = paused || !visible || document.hidden || dialog.open || touching;
+  const stopped = paused || !visible || document.hidden || dialog.open || touching || !!$('.arena.laeuft.im-bild');
   gallery.classList.toggle('still', stopped || !!focused);
   if (stopped) {
     preview?.pause();
@@ -110,7 +110,7 @@ function schedule() {
 
 function setPaused(value) {
   paused = value;
-  $('.pause').setAttribute('aria-label', paused ? 'Animation starten' : 'Animation anhalten');
+  $('.pause').setAttribute('aria-pressed', String(paused));
   $('.pause path').setAttribute('d', paused ? 'M6 4v16l13-8z' : 'M8 5v14M16 5v14');
   schedule();
 }
@@ -218,16 +218,6 @@ $('[data-partner]').onsubmit = e => {
     + '&body=' + encodeURIComponent('Bewerbung als Agentur Partner\n\n' + lines.join('\n'));
 };
 
-// Schnee und Spielkarten reagieren gemeinsam auf die Pausentaste.
-for (let i = 0; i < 48; i++) {
-  const flake = document.createElement('i');
-  const duration = 7 + Math.random() * 12;
-  flake.style.left = Math.random() * 100 + '%';
-  flake.style.width = 1 + Math.random() * 3 + 'px';
-  flake.style.animationDuration = duration + 's';
-  flake.style.animationDelay = -Math.random() * duration + 's';
-  $('.snow').append(flake);
-}
 stage.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse' || reduced.matches || gallery.classList.contains('still')) return;
   const r = stage.getBoundingClientRect();
@@ -245,23 +235,23 @@ allGames.onclick = () => {
   if (!panel.hidden) panel.scrollIntoView({block: 'nearest'});
 };
 
-// Die Demo ist eine kurze Runde aus dem echten Spiel. Sie lädt erst beim Start
-// und bleibt im Browser, gespeichert wird nichts.
+// Erst beim Start läuft die Kurzrunde mit den Regeln aus „1000 Feuerwerke“.
 const arena = $('.arena');
+// Beim Zurückscrollen darf die Galerie weiterlaufen, während die Runde unten wartet.
+new MutationObserver(schedule).observe(arena, {attributes:true, attributeFilter:['class']});
 const intro = $('.auftakt');
 const play = intro.querySelector('button');
 const sound = $('.laut');
-const demoUrl = './demo/santarun.js?v=1';
+const demoUrl = './demo/feuerwerk.js?v=1';
 let demo = null;
 let loading = false;
 let soundOn = false;
 
-function finished({sekunden, treffer}) {
+function finished({sekunden, gezuendet, beste}) {
   const title = intro.querySelector('h3');
   const text = intro.querySelector('p');
-  title.textContent = 'Im Ziel nach ' + sekunden + ' Sekunden';
-  text.textContent = treffer ? (treffer === 1 ? 'Ein Schneeball hat' : treffer + ' Schneebälle haben') + ' dich erwischt.'
-    : 'Dich hat kein einziger Schneeball erwischt.';
+  title.textContent = gezuendet + ' Raketen in ' + sekunden + ' s';
+  text.textContent = beste === 1 ? 'Du hast eine Rakete selbst gezündet.' : 'Du hast bis zu ' + beste + ' Raketen in Folge gezündet.';
   title.hidden = text.hidden = intro.querySelector('a').hidden = false;
   play.querySelector('span').textContent = 'Nochmal spielen';
   showIntro(true);
@@ -270,15 +260,16 @@ function showIntro(value) {
   intro.hidden = !value;
   arena.classList.toggle('laeuft', !value);
 }
-// Ohne WebGL zeigt die Bühne stattdessen den Clip aus dem Spiel.
+// Ohne Zeichenfläche zeigt die Bühne den Clip aus der App.
 function showClip() {
   const video = document.createElement('video');
   video.className = 'poster';
   video.muted = video.loop = video.playsInline = video.controls = true;
-  video.src = 'clips/santarun.mp4';
+  video.src = 'clips/feuerwerk.mp4';
+  $('.lab-copy p').textContent = 'Die Demo konnte hier nicht starten. Im Video siehst du „1000 Feuerwerke“ aus der App.';
   $('.spielfeld').append(video);
   intro.hidden = sound.hidden = $('.geschenke').hidden = $('.lab-note').hidden = true;
-  playMuted(video);
+  if (!reduced.matches) playMuted(video);
 }
 async function startDemo(gift) {
   if (loading) return;
@@ -336,8 +327,11 @@ $('.geschenke').addEventListener('click', e => {
   ],{duration:520,easing:'ease-in-out'}).onfinish = () => flying.remove();
 });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || !demo?.laeuft) return;
+  if (e.key !== 'Escape' || !demo?.laeuft || dialog.open || !arena.classList.contains('im-bild')) return;
   demo.stopp();
+  arena.classList.remove('bereit');
+  for (const el of intro.querySelectorAll('h3, p, a')) el.hidden = true;
+  play.querySelector('span').textContent = 'Jetzt spielen';
   showIntro(true);
   play.focus({preventScroll:true});
 });

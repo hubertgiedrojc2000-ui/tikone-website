@@ -6,13 +6,14 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #061322;
-  --paper: #10253c;
+  --bg: #090d21;
+  --paper: #171d38;
   --line: #ffffff21;
   --text: #f7fafc;
   --muted: #bbccdf;
-  --accent: #63efdd;
+  --accent: #ffda92;
   --action: #db2444;
+  --angebot: #ffdfa4, #ffefd8 50%, #fff9ed;
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p { margin: 0 }
@@ -113,7 +114,7 @@ h1 em { position: relative; display: inline-block; font-style: normal; color: va
   .cover:hover img { transform: scale(1.055) }
 }
 .sticker { position: absolute; z-index: 3; pointer-events: none; filter: drop-shadow(0 10px 10px #0005); animation: float 4s ease-in-out infinite alternate }
-.rose { width: 14%; left: 4%; bottom: 1%; rotate: -18deg; animation-delay: -3s }
+.konfetti { width: 15%; left: 5%; bottom: 1%; rotate: -12deg; animation-delay: -3s }
 @keyframes float { from { transform: translateY(3%) rotate(-4deg) } to { transform: translateY(-10%) rotate(5deg) } }
 .controls { position: relative; justify-content: center; gap: 14px; margin: 34px auto 0 }
 .round { padding: 0; border-radius: 50%; width: 40px; height: 40px; min-height: 0 }
@@ -167,28 +168,48 @@ dialog small { display: block; margin-bottom: 20px }
 .close { position: absolute; z-index: 1; right: 10px; top: 10px; background: var(--bg) }
 body:has(dialog[open]) { overflow: hidden }
 
-/* Panorama über der Galerie */
-.home .nav { background: #04112959 }
+/* Silvesternacht über dem See. Auf den Textseiten bleibt der Himmel ruhig. */
+body:not(.home) { position: relative; isolation: isolate }
+body:not(.home)::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 660px;
+  background: linear-gradient(90deg, #090d2140, #090d21e8 27% 68%, #090d2126), url('img/jahreswechsel.webp') center top / cover;
+  mask-image: linear-gradient(#000, transparent); opacity: .63; pointer-events: none;
+}
+.home .nav { background: #070a1d75 }
+.home .intro { padding-block: 26px 56px; row-gap: 16px }
+.copy { grid-column: 1; grid-row: 1/3 }
+.jahr {
+  position: relative; grid-column: 2; justify-self: center;
+  font: 800 clamp(92px,9vw,132px)/1 Jakarta,sans-serif;
+  letter-spacing: -.075em; user-select: none; pointer-events: none;
+}
+.jahr span {
+  display: block; padding: 0 .11em .07em .025em;
+  color: transparent;
+  background: linear-gradient(167deg, #ffe1a0 10%, #fff9dd 25%, #f7bd65 45%, #ffe8ad 56%, #fffbe7 68%, #f8b157 92%);
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-stroke: 1px #ffecbb;
+  filter: drop-shadow(0 .022em #c38141) drop-shadow(0 .05em .09em #130b29b3);
+}
+.jahr::before, .jahr::after {
+  content: ""; position: absolute; z-index: 1; width: .43em; aspect-ratio: 1; background: #fffcdf;
+  clip-path: polygon(50% 0,55% 40%,80% 20%,60% 45%,100% 50%,60% 55%,80% 80%,55% 60%,50% 100%,45% 60%,20% 80%,40% 55%,0 50%,40% 45%,20% 20%,45% 40%);
+}
+.jahr::before { top: .39em; left: -.53em; scale: .68 }
+.jahr::after { top: .045em; right: -.26em }
 .landscape {
   position: absolute; z-index: -1; pointer-events: none; overflow: hidden;
   width: 100vw; left: 50%; transform: translateX(-50%); top: -85px; bottom: -1px;
-  background:
-    linear-gradient(0deg,var(--bg),transparent 18%),
-    linear-gradient(90deg,#0613228c,transparent 70%),
-    url('img/nordlicht.webp') 64% center / cover no-repeat;
+  background: url('img/mitternacht.webp') center bottom / max(100%, 1350px) 100% no-repeat;
 }
-.snow { position: absolute; inset: 0; mask-image: linear-gradient(90deg,#0003,black 65%) }
-.snow i {
-  position: absolute; top: -6px; aspect-ratio: 1; background: white; border-radius: 50%;
-  animation: fall linear infinite; opacity: 0;
+.landscape canvas, .landscape::after { position: absolute; inset: 0; width: 100%; height: 100% }
+.landscape::after {
+  content: "";
+  background: linear-gradient(0deg,var(--bg),#090d2199 9%,transparent 25%),
+    linear-gradient(90deg,#090d2144,#090d21df 13%,#090d21c7 32%,#090d2126 56%,#090d2112);
 }
-@keyframes fall {
-  12%,68% { opacity: .67 }
-  46% { transform: translate(-43px,360px) }
-  100% { transform: translate(22px,900px); opacity: 0 }
-}
-.intro:has(.still) .snow i { animation-play-state: paused }
-.copy, .stage { animation: arrive .68s cubic-bezier(.15,.7,.25,1) both }
+.landscape.standbild { background-image: url('img/jahreswechsel.webp') }
+.home { background: var(--bg) }
 @keyframes arrive { from { opacity: 0; translate: 0 18px } }
 h1 em svg:not([fill]) {
   position: absolute; width: 102%; height: .22em; top: 100%; left: 0;
@@ -220,23 +241,18 @@ dialog[open] { animation: arrive .3s ease-out }
 dialog h2 { letter-spacing: -.04em }
 details[open] > :is(p, form) { animation: arrive .3s ease-out }
 
-/* Die Demo ist eine kurze Runde aus dem echten Spiel. */
-@font-face {
-  font-family: Luckiest;
-  src: url("demo/LuckiestGuy-Regular.ttf");
-  font-display: swap;
-}
+/* Feuerwerk am See */
 .lab { border: 0; padding-block: clamp(42px,4vw,70px) clamp(58px,6vw,96px) }
 .lab-copy { display: grid; grid-template-columns: 1fr minmax(0,470px); gap: 12px 6%; align-items: end; margin-bottom: 26px }
 .lab h2 { margin: 0; text-wrap: balance }
-.lab h2 em { font-style: normal; color: var(--accent) }
+.lab h2 em { display: block; font-style: normal; color: var(--accent) }
 .lab-copy p { text-wrap: pretty }
 .lab-note { margin-top: 18px; font-size: 14px; text-wrap: pretty }
 .arena { position: relative; scroll-margin-block: 20px }
 .spielfeld {
   position: relative; overflow: hidden; isolation: isolate; container-type: size;
-  aspect-ratio: 1160/610; max-height: 80svh; min-height: 420px; width: 100%;
-  border-radius: 26px; background: #a77fb0; box-shadow: 0 0 0 1px #ffffff2e, 0 20px 40px #01061966;
+  aspect-ratio: 1160/610; max-height: min(78svh,calc(100svh - 110px)); min-height: min(420px,65svh); width: 100%;
+  border-radius: 26px; background: #141931; box-shadow: 0 0 0 1px #ffffff2e, 0 20px 40px #01061966;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .spielfeld canvas, .poster { position: absolute; inset: 0; width: 100%; height: 100% }
@@ -246,27 +262,19 @@ video.poster { object-fit: contain; background: var(--bg) }
 .bereit .poster { opacity: 0; pointer-events: none }
 .anzeige { position: absolute; inset: 0; pointer-events: none }
 .anzeige p { color: white }
-.anzeige > p { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap }
-.arena:not(.laeuft) .anzeige > :not(.meter) { visibility: hidden }
-.arena:not(.bereit) .anzeige { display: none }
-.meter, .sprung, .zielzeit { font-family: Luckiest, sans-serif; font-weight: 400; line-height: 1; paint-order: stroke fill; -webkit-text-stroke: .15em #090c14 }
-.meter { top: 4.5cqh; font-size: clamp(32px,8.6cqh,54px); letter-spacing: .02em; color: #d5f6ff !important; text-shadow: 0 .1em #090c14 }
-.sprung { top: 34cqh; font-size: clamp(38px,11cqh,68px); color: #8ff5c6 !important; text-shadow: 0 .1em #090c14; animation: ploppen .25s ease-out }
-.sprung.minus { color: #ff8d92 !important }
-@keyframes ploppen { from { scale: .5 } 70% { scale: 1.12 } }
-.zielname {
-  top: 24cqh; font: 900 clamp(28px,8.4cqh,54px)/1 "Segoe UI Black", "Arial Black", Jakarta, sans-serif; letter-spacing: -.045em;
-  paint-order: stroke fill; -webkit-text-stroke: .135em #2b1630; text-shadow: 0 .075em #b93135, 0 .135em #2b1630;
-}
-.zielname span { color: #ffda69 }
-.zielzeit { top: 46cqh; font-size: clamp(56px,17cqh,108px); scale: var(--puls,1); color: #ffca35 !important; -webkit-text-stroke-color: #301620 }
-.zielzeit.kritisch { color: #ff4537 !important }
-.hinweis { top: 19cqh; padding: 8px 16px; border-radius: 14px; background: #061322d9; font-size: 14px; font-weight: 650 }
-.hinweis kbd { font: inherit; font-weight: 750; padding: 1px 8px; margin-inline: 2px; border-radius: 6px; background: #ffffff26 }
-.hinweis kbd:not(:first-child):last-child { margin-left: 14px }
+.arena:not(.laeuft) .anzeige, .anzeige p:empty { display: none }
+.messung { position: absolute; top: 18px; left: 22px; display: flex; align-items: baseline; gap: 14px; line-height: 1.3 }
+.meter { font-size: clamp(20px,4cqw,32px); font-weight: 800; letter-spacing: -.035em }
+.anzeige .serie { font-size: 14px; font-weight: 700; color: var(--accent) }
+.hinweis, .effekt { padding: 7px 14px; border-radius: 12px; background: #090d21db; font-size: 14px; font-weight: 650 }
+.hinweis, .finale { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap }
+.hinweis { bottom: 34%; border: 1px solid #fff3 }
+.effekt { position: absolute; right: 72px; top: 20px }
+.finale { top: 25%; font-size: min(14cqw,16cqh); line-height: 1.25; font-weight: 800; letter-spacing: -.055em; text-shadow: 0 4px 12px #090d21 }
+.anzeige .finale { color: #ffe4a3 }
 .tippen { display: none }
-@media (pointer: coarse) { .tasten { display: none } .tippen { display: inline } }
-.kommentare { position: absolute; left: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 32% }
+@media (pointer: coarse), (max-width: 560px) { .tasten { display: none } .tippen { display: inline } }
+.kommentare { position: absolute; left: 22px; top: 15cqh; display: flex; flex-direction: column; align-items: flex-start; gap: 6px }
 .kommentare p {
   display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; padding: 6px 13px; border-radius: 13px;
   background: #061322a6; font-size: 14px; line-height: 1.45; animation: arrive .25s ease-out;
@@ -288,13 +296,14 @@ video.poster { object-fit: contain; background: var(--bg) }
 .bereit .auftakt { background: #0613229c }
 .laut { position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; background: #061322a6 }
 .laut:hover { background: #061322 }
-.geschenke { position: absolute; right: 22px; bottom: 22px; display: grid; gap: 8px }
+.geschenke { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 12px }
 .geschenke button {
   display: flex; align-items: center; gap: 11px; padding: 7px 18px 7px 10px; border-radius: 15px; text-align: left;
-  background: #061322c7; border: 1px solid #ffffff2e; font-size: 13px; line-height: 1.35; color: #d3e2f0;
+  background: #ffffff09; border: 1px solid #ffffff2e; font-size: 13px; line-height: 1.35; color: #d3e2f0;
   transition: transform .2s, background .2s, border-color .2s;
 }
-.geschenke button:hover { background: #17334d; border-color: #ffffff70; transform: translateY(-2px) }
+.geschenke button:disabled { opacity: .48; cursor: default }
+.geschenke button:enabled:hover { background: #262947; border-color: #ffffff70; transform: translateY(-2px) }
 .geschenke button:active { transform: scale(.96) }
 .geschenke img { width: 38px; height: 38px; object-fit: contain }
 .geschenke b { display: block; color: white; font-size: 15px }
@@ -305,7 +314,7 @@ video.poster { object-fit: contain; background: var(--bg) }
 .deal {
   display: grid; grid-template-columns: 1fr 1fr; gap: 32px 7%; align-items: center;
   border-radius: 28px; padding: clamp(30px,4vw,62px) 7%;
-  color: #071d32; background: linear-gradient(110deg,#b7f7ec,#edfaff 65%);
+  color: #071d32; background: linear-gradient(116deg,var(--angebot));
 }
 .benefits h2 { font-size: clamp(36px,4vw,60px); margin-bottom: 16px; letter-spacing: -.06em }
 .benefits p { color: #20394c; font-size: clamp(17px,1.6vw,22px); line-height: 1.5; font-weight: 650 }
@@ -339,25 +348,30 @@ aside b { color: white }
   .actions { gap: 12px }
   .demo-link, .actions .btn { font-size: 14px; gap: 8px }
   .actions .btn { padding-inline: 12px }
-  .landscape { background-position: 55% center }
+
 }
 @media (max-width: 860px) {
-  .landscape {
-    top: -69px;
-    background: linear-gradient(0deg,var(--bg),transparent 20%,#041327bd 47%,#041327bd 80%,#041327 96%),
-      url('img/nordlicht.webp') 75% bottom / auto 94% no-repeat;
+  .home .intro { padding-block: 24px 36px; gap: 22px }
+  .jahr { font-size: clamp(72px,18vw,108px); margin-bottom: -10px }
+  .landscape { top: -69px; background-size: auto 100%; background-position: 47% 100% }
+  .landscape::after {
+    background: linear-gradient(0deg,var(--bg),#090d21a6 9%,transparent 25%, #090d21da 48%,#090d2166 75%, transparent);
   }
+  body:not(.home)::before { opacity: .27 }
   .actions { justify-content: center }
   .lab-copy { grid-template-columns: 1fr; text-align: center; margin-bottom: 20px }
   .lab-note { text-align: center }
-  .spielfeld { aspect-ratio: 4/3.6; max-height: 66svh; border-radius: 20px }
-  .geschenke { position: static; grid-template-columns: repeat(4,1fr); margin-top: 10px }
-  .geschenke button { flex-direction: column; gap: 3px; padding: 9px 4px; text-align: center; background: #ffffff0d }
-  .kommentare { left: 12px; bottom: auto; top: 17cqh; max-width: 62%; gap: 4px }
+  .spielfeld { aspect-ratio: 4/3.6; min-height: min(420px,65svh); max-height: 66svh; border-radius: 20px }
+  .geschenke { gap: 6px; margin-top: 10px }
+  .geschenke button { flex-direction: column; gap: 3px; padding: 8px 2px; text-align: center; font-size: clamp(10px,2.9vw,13px) }
+  .geschenke b { font-size: clamp(13px,3.5vw,15px) }
+  .geschenke img { width: 34px; height: 34px }
+  .kommentare { left: 12px; top: max(52px,16cqh); gap: 4px }
   .kommentare p { font-size: 12.5px; padding: 4px 10px; border-radius: 10px }
-  .kommentare p:nth-last-child(n+3) { display: none }
-  .hinweis { top: 34cqh; font-size: 13px }
-  .zielname { top: 32.5cqh }
+  .kommentare p:nth-last-child(n+2) { display: none }
+  .hinweis { font-size: 13px }
+  .messung { left: 12px; top: 12px }
+  .effekt { right: 64px; top: 16px; font-size: 12px }
   .laut { right: 12px; top: 12px }
   .deal { gap: 28px 4%; padding-inline: 4% }
   .catalog { grid-template-columns: 1fr 1fr }
@@ -365,7 +379,7 @@ aside b { color: white }
   .rate strong { font-size: 25px }
 }
 @media (max-width: 680px) {
-  .home .intro { padding-top: 28px; gap: 26px }
+  .home .intro { padding-top: 22px; gap: 20px }
   .home .copy .btn { padding-inline: 14px; font-size: 14px; gap: 9px }
   .lead { text-wrap: balance }
   .actions { gap: 14px }
@@ -382,6 +396,9 @@ aside b { color: white }
   .billing small { font-size: 12px }
 }
 @media (max-width: 370px) {
+  .messung { gap: 7px }
+  .anzeige .serie { font-size: 12px }
+  .effekt { padding: 5px 7px }
   .home .copy .btn { padding-inline: 9px; font-size: 13px }
   .demo-link { font-size: 13px }
   .demo-link svg { display: none }
@@ -441,4 +458,22 @@ aside b { color: white }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
+}
+
+@media (max-height: 510px) {
+  .spielfeld { min-height: 215px; max-height: calc(100svh - 90px) }
+  .geschenke button { flex-direction: row; justify-content: center; gap: 4px; padding: 6px 2px }
+  .kommentare { top: 54px }
+  .finale { top: 33% }
+  .kommentare p:nth-last-child(n+2) { display: none }
+  .hinweis { font-size: 12px; padding: 4px 10px }
+}
+
+@media (max-width: 349px) {
+  .messung { display: block }
+  .kommentare { top: 62px }
+  .home .copy .btn { padding-inline: 8px; gap: 6px }
+  .actions { gap: 9px }
+  .home .version { font-size: 11px }
+  .geschenke { gap: 4px }
 }

@@ -9,16 +9,17 @@
   <meta property="og:description" content="Spiele, Alerts und Overlays für deinen TikTok LIVE.">
   <meta property="og:url" content="https://tikone.io/">
   <meta property="og:image" content="https://tikone.io/img/logo.png">
-  <meta name="theme-color" content="#04131e">
+  <meta name="theme-color" content="#090d21">
   <link rel="icon" href="img/logo-mark.png">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="img/nordlicht.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="preload" href="img/mitternacht.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=26">
   <script>
     window.DOWNLOAD_READY = true;
     window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
   </script>
-  <script src="seite.js?v=24" defer></script>
+  <script src="seite.js?v=25" defer></script>
+  <script type="module" src="silvester.js?v=1"></script>
 </head>
 <body class="home">
 <header class="nav">
@@ -33,11 +34,12 @@
 </header>
 <main>
   <section class="intro wrap">
-    <div class="landscape" aria-hidden="true"><div class="snow"></div></div>
+    <div class="landscape" aria-hidden="true"><canvas></canvas></div>
+    <div class="jahr" aria-hidden="true"><span>2027</span></div>
     <div class="copy">
       <p class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 7a6.5 6.5 0 0 0 0 10m8 0a6.5 6.5 0 0 0 0-10M5 4a11 11 0 0 0 0 16m14 0a11 11 0 0 0 0-16"/></svg>Für TikTok LIVE</p>
       <h1>Dein Chat<br><em>spielt mit.<svg aria-hidden="true" viewBox="0 0 350 22" preserveAspectRatio="none"><path d="M4 19Q139 -3 345 8Q193 5 4 19Z"/></svg></em></h1>
-      <p class="lead">Dreizehn Spiele, Alerts und Overlays für deinen Stream. Du bestimmst, was jedes Geschenk auslöst.</p>
+      <p class="lead">16 Spiele, Alerts und Overlays für deinen Stream. Du bestimmst, was jedes Geschenk auslöst.</p>
       <div class="actions">
         <a class="btn primary" data-download href="https://github.com/hubertgiedrojc2000-ui/tikone-releases/releases/latest/download/TikOne-Setup.exe"><svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>TikOne herunterladen</a>
         <a class="demo-link" href="#funktionen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>Demo spielen</a>
@@ -47,31 +49,30 @@
     <div id="spiele" class="gallery" role="region" aria-label="Spielevorschau" aria-roledescription="Karussell">
       <div class="stage">
         <div class="covers"></div>
-        <img class="sticker rose" src="img/gifts/rose.png" alt="">
+        <img class="sticker konfetti" src="img/gifts/konfetti.webp" alt="">
       </div>
       <div class="controls">
         <button class="prev round" aria-label="Vorheriges Spiel"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="current"><span></span><i></i></button>
         <button class="next round" aria-label="Nächstes Spiel"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-        <button class="pause round" aria-label="Animation anhalten"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+        <button class="pause round" aria-label="Animationen pausieren" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
       </div>
     </div>
   </section>
   <section class="wrap lab block" id="funktionen">
     <div class="lab-copy">
-      <h2>Lauf los. Dein Chat <em>wirft.</em></h2>
-      <p>Spiel eine kurze Runde Runner in der Weihnachtswelt, direkt hier im Browser. Weich den Schneebällen aus und bleib 5 Sekunden im Ziel.</p>
+      <h2>Du zündest. <em>Dein Chat mischt mit.</em></h2>
+      <p>Zünde 27 Raketen in der Kurzrunde von „1000 Feuerwerke“. Jede Rose bringt drei neue und kann sogar den Countdown stoppen.</p>
     </div>
     <div class="arena">
       <div class="spielfeld">
-        <canvas tabindex="-1" aria-label="Runner Demo. Pfeiltasten wechseln die Spur, die Leertaste springt."></canvas>
-        <img class="poster" src="img/demo.webp" alt="" loading="lazy" decoding="async">
-        <div class="anzeige" aria-hidden="true">
-          <p class="meter">0/80 M</p>
-          <p class="hinweis"><span class="tasten"><kbd>←</kbd><kbd>→</kbd> ausweichen <kbd>Leertaste</kbd> springen</span><span class="tippen">Links oder rechts tippen, Mitte springt</span></p>
-          <p class="sprung" hidden></p>
-          <p class="zielname" hidden>TikOne<span>.io</span></p>
-          <p class="zielzeit" hidden></p>
+        <canvas tabindex="-1" aria-label="1000 Feuerwerke. Tippe auf die Raketen oder halte die Leertaste zum Zünden. Escape beendet die Runde."></canvas>
+        <img class="poster" src="img/silvester-demo.webp" alt="" loading="lazy" decoding="async">
+        <div class="anzeige">
+          <div class="messung"><p class="meter" role="status">27 übrig</p><p class="serie"></p></div>
+          <p class="effekt"></p>
+          <p class="hinweis"><span class="tasten">Raketen anklicken oder Leertaste halten</span><span class="tippen">Tippe auf die Raketen</span></p>
+          <p class="finale" hidden></p>
           <div class="kommentare"></div>
         </div>
         <div class="auftakt">
@@ -82,13 +83,13 @@
         <button class="laut round" aria-label="Ton einschalten"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="wellen" d="m17 9 5 6m0-6-5 6"/></svg></button>
       </div>
       <div class="geschenke" role="group" aria-label="Geschenk schicken">
-        <button data-geschenk="rose"><img src="img/gifts/rose.png" alt=""><span><b>Rose</b> Schneeball</span></button>
-        <button data-geschenk="galaxie"><img src="img/gifts/galaxie.webp" alt=""><span><b>Galaxie</b> Lawine</span></button>
-        <button data-geschenk="donut"><img src="img/gifts/donut.webp" alt=""><span><b>Donut</b> Santa hilft</span></button>
-        <button data-geschenk="konfetti"><img src="img/gifts/konfetti.webp" alt=""><span><b>Konfetti</b> Kanone</span></button>
+        <button data-geschenk="rose"><img src="img/gifts/rose.png" alt=""><span><b>Rose</b> +3 Raketen</span></button>
+        <button data-geschenk="galaxie"><img src="img/gifts/galaxie.webp" alt=""><span><b>Galaxie</b> Herzen</span></button>
+        <button data-geschenk="donut"><img src="img/gifts/donut.webp" alt=""><span><b>Donut</b> Regen</span></button>
+        <button data-geschenk="konfetti"><img src="img/gifts/konfetti.webp" alt=""><span><b>Konfetti</b> Zündkette</span></button>
       </div>
     </div>
-    <p class="lab-note">Du bist auch der Chat und kannst dir jederzeit selbst ein Geschenk schicken. In TikOne bestimmst du, was es auslöst. <a href="img/app-dashboard.png">Dashboard ansehen</a></p>
+    <p class="lab-note">Teste die Geschenke kostenlos mit dem Beispielchat. In TikOne bestimmst du selbst, was sie auslösen. <a href="img/app-dashboard.png">Dashboard ansehen</a></p>
   </section>
   <section id="preise" class="wrap offer block">
     <div class="deal">
@@ -108,8 +109,8 @@
         <small>Endpreise. Nach §&nbsp;19 UStG wird keine Umsatzsteuer berechnet.</small>
       </div>
       <div id="katalog" class="catalog" hidden>
-        <button data-clip="clips/chaosmarkt.mp4" data-description="Zieh 5.000 Artikel über den Scanner. Dein Chat kippt Einkaufswagen auf die Kasse, fährt mit dem Laster durch die Tür oder lässt eine Lieferung durchs Dach krachen."><img src="img/chaosmarkt.webp" alt=""><b>ChaosMarkt</b></button>
         <button data-clip="clips/feuerwerk.mp4" data-description="Zünde 1.000 Feuerwerke über einem See. Dein Chat schickt Nachschub, Riesenbomben und Regen, und wer dir folgt, sieht seinen Namen am Himmel."><img src="img/feuerwerk.webp" alt=""><b>1000 Feuerwerke</b></button>
+        <button data-clip="clips/chaosmarkt.mp4" data-description="Zieh 5.000 Artikel über den Scanner. Dein Chat kippt Einkaufswagen auf die Kasse, fährt mit dem Laster durch die Tür oder lässt eine Lieferung durchs Dach krachen."><img src="img/chaosmarkt.webp" alt=""><b>ChaosMarkt</b></button>
         <button data-clip="clips/doener.mp4" data-description="Mach 1.000 Döner am großen Spieß. Dein Chat schickt den nächsten Reisebus oder freche Tauben und bringt die ganze Bude zum Tanzen."><img src="img/doener.webp" alt=""><b>Dönerbude</b></button>
         <button data-clip="clips/prime.mp4" data-description="Liefere Pakete durch die verschneite Kleinstadt oder zu Silvester durch die Großstadt. Dein Chat schickt neue, macht die Straßen glatt oder tritt den Wagen mit dem Riesenstiefel bis ins All."><img src="img/prime.webp" alt=""><b>TikOne Prime</b></button>
         <button data-clip="clips/pickelparadise.mp4" data-description="Drück 100.000 Pickel aus, einzeln mit Wattestäbchen oder alle auf einmal mit Pömpel und Porensauger. Dein Chat wirft Torten, schickt Mücken oder zieht eine Peelmaske ab."><img src="img/pickelparadise.webp" alt=""><b>Pickelparadise</b></button>
