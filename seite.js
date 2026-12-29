@@ -242,7 +242,7 @@ new MutationObserver(schedule).observe(arena, {attributes:true, attributeFilter:
 const intro = $('.auftakt');
 const play = intro.querySelector('button');
 const sound = $('.laut');
-const demoUrl = './demo/feuerwerk.js?v=1';
+const demoUrl = './demo/feuerwerk.js?v=2';
 let demo = null;
 let loading = false;
 let soundOn = false;
@@ -250,8 +250,8 @@ let soundOn = false;
 function finished({sekunden, gezuendet, beste}) {
   const title = intro.querySelector('h3');
   const text = intro.querySelector('p');
-  title.textContent = gezuendet + ' Raketen in ' + sekunden + ' s';
-  text.textContent = beste === 1 ? 'Du hast eine Rakete selbst gezündet.' : 'Du hast bis zu ' + beste + ' Raketen in Folge gezündet.';
+  title.textContent = gezuendet + ' Feuerwerke in ' + sekunden + ' s';
+  text.textContent = beste === 1 ? 'Du hast ein Feuerwerk selbst gezündet.' : 'Du hast bis zu ' + beste + ' Feuerwerke in Folge gezündet.';
   title.hidden = text.hidden = intro.querySelector('a').hidden = false;
   play.querySelector('span').textContent = 'Nochmal spielen';
   showIntro(true);
@@ -276,13 +276,16 @@ async function startDemo(gift) {
   const label = play.querySelector('span');
   const before = label.textContent;
   loading = true;
-  label.textContent = 'Wird geladen';
+  const melden = text => { label.textContent=text; };
+  melden('Lade 3D');
+  arena.setAttribute('aria-busy','true');
   try {
-    demo ??= await import(demoUrl).then(m => m.baueDemo(arena, {fertig: finished}));
+    demo ??= await import(demoUrl).then(m => m.baueDemo(arena, {fertig: finished, melden}));
   } catch (error) {
     console.warn('Die Demo konnte nicht starten.', error);
     return showClip();
   } finally {
+    arena.removeAttribute('aria-busy');
     loading = false;
     label.textContent = before;
   }

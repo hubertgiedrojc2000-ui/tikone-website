@@ -13,12 +13,12 @@
   <link rel="icon" href="img/logo-mark.png">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/mitternacht.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
   <script>
     window.DOWNLOAD_READY = true;
     window.AGENCY_URL = 'https://www.tiktok.com/t/ZS9NxmrKu/';
   </script>
-  <script src="seite.js?v=25" defer></script>
+  <script src="seite.js?v=26" defer></script>
   <script type="module" src="silvester.js?v=1"></script>
 </head>
 <body class="home">
@@ -62,16 +62,19 @@
   <section class="wrap lab block" id="funktionen">
     <div class="lab-copy">
       <h2>Du zündest. <em>Dein Chat mischt mit.</em></h2>
-      <p>Zünde 27 Raketen in der Kurzrunde von „1000 Feuerwerke“. Jede Rose bringt drei neue und kann sogar den Countdown stoppen.</p>
+      <p>Spiel „1000 Feuerwerke“ in 3D und zünde alle 27 Lunten. Jede Rose bringt drei neue und kann sogar den Countdown stoppen.</p>
     </div>
     <div class="arena">
       <div class="spielfeld">
-        <canvas tabindex="-1" aria-label="1000 Feuerwerke. Tippe auf die Raketen oder halte die Leertaste zum Zünden. Escape beendet die Runde."></canvas>
-        <img class="poster" src="img/silvester-demo.webp" alt="" loading="lazy" decoding="async">
+        <canvas tabindex="-1" aria-label="1000 Feuerwerke. Halte die Maustaste und fahre über die Lunten oder halte die Leertaste zum Zünden. Escape beendet die Runde."></canvas>
+        <picture>
+          <source media="(max-width: 860px) and (orientation: portrait)" srcset="img/feuerwerk-mobil.webp">
+          <img class="poster" src="img/silvester-demo.webp?v=2" alt="" loading="lazy" decoding="async">
+        </picture>
         <div class="anzeige">
           <div class="messung"><p class="meter" role="status">27 übrig</p><p class="serie"></p></div>
           <p class="effekt"></p>
-          <p class="hinweis"><span class="tasten">Raketen anklicken oder Leertaste halten</span><span class="tippen">Tippe auf die Raketen</span></p>
+          <p class="hinweis"><span class="tasten">Maustaste halten und über die Lunten fahren</span><span class="tippen">Über die Lunten streichen</span></p>
           <p class="finale" hidden></p>
           <div class="kommentare"></div>
         </div>
@@ -83,7 +86,7 @@
         <button class="laut round" aria-label="Ton einschalten"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="wellen" d="m17 9 5 6m0-6-5 6"/></svg></button>
       </div>
       <div class="geschenke" role="group" aria-label="Geschenk schicken">
-        <button data-geschenk="rose"><img src="img/gifts/rose.png" alt=""><span><b>Rose</b> +3 Raketen</span></button>
+        <button data-geschenk="rose"><img src="img/gifts/rose.png" alt=""><span><b>Rose</b> +3 Lunten</span></button>
         <button data-geschenk="galaxie"><img src="img/gifts/galaxie.webp" alt=""><span><b>Galaxie</b> Herzen</span></button>
         <button data-geschenk="donut"><img src="img/gifts/donut.webp" alt=""><span><b>Donut</b> Regen</span></button>
         <button data-geschenk="konfetti"><img src="img/gifts/konfetti.webp" alt=""><span><b>Konfetti</b> Zündkette</span></button>

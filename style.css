@@ -477,3 +477,15 @@ aside b { color: white }
   .home .version { font-size: 11px }
   .geschenke { gap: 4px }
 }
+
+.arena[aria-busy=true] .auftakt button { cursor: progress }
+.arena[aria-busy=true] .auftakt svg {
+  border: 2px solid #fff5; border-right-color: white; border-radius: 50%; animation: laden .8s linear infinite;
+}
+.arena[aria-busy=true] .auftakt path { display: none }
+@keyframes laden { to { transform: rotate(1turn) } }
+.dreidimensional.laeuft canvas { cursor: crosshair; touch-action: none }
+.dreidimensional .hinweis { top: 47%; bottom: auto }
+@media (max-height: 510px) {
+  .dreidimensional .hinweis { top: 45% }
+}
